@@ -68,37 +68,49 @@ function AboutPage() {
 
       <Section tone="surface">
         <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl bg-card p-7 shadow-card card-lift text-center">
-            {/* Icon circle background */}
-            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10">
-              <Target className="size-7 text-primary" aria-hidden="true" />
-            </div>
-            <h2 className="font-heading text-lg font-bold text-foreground">Our Mission</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              To make every Hajj and Umrah journey a spiritually enriching, comfortable and memorable
-              experience, with exceptional service, sincere care and affordable packages.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              We are committed to serving the Guests of Allah with dedication, dignity and trust.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-foreground">
-              Serving the Guests of Allah is Our Honour.
-            </p>
-            <p className="mt-2 font-serif text-lg font-bold text-primary" dir="rtl" lang="ar">
-              خدمتكم شرف لنا
-            </p>
-          </div>
           {[
-            { icon: Eye, title: "Our vision", text: "To be the most reliable Hajj and Umrah operator in western and eastern India, known for service rather than promises." },
-            { icon: BadgeCheck, title: "Our values", text: "Honest pricing, respect for elders and families, punctual arrangements and accountability at every step." },
+            {
+              icon: Target,
+              title: "Our Mission",
+              p1: "To make every Hajj and Umrah journey a spiritually enriching, comfortable and memorable experience, with exceptional service, sincere care and affordable packages.",
+              p2: "We are committed to serving the Guests of Allah with dedication, dignity and trust.",
+              highlight: "Serving the Guests of Allah is Our Honour.",
+              arabic: "خدمتكم شرف لنا",
+            },
+            {
+              icon: Eye,
+              title: "Our Vision",
+              p1: "To be the most reliable Hajj, Umrah and Ziyarat operator across Maharashtra, Gujarat and West Bengal, known for sincere service rather than promises.",
+              p2: "We strive to set the benchmark in Haram-side hospitality, spiritual guidance and peace of mind for every family.",
+              highlight: "Trusted Pilgrimage Guidance Since 1994.",
+              arabic: "رؤيتنا خدمة ضيوف الرحمن",
+            },
+            {
+              icon: BadgeCheck,
+              title: "Our Values",
+              p1: "Honest pricing, respect for elders and families, punctual arrangements and complete accountability at every step of your sacred journey.",
+              p2: "From transparent paperwork in India to 24x7 ground support in Makkah and Madinah, we treat every pilgrim like family.",
+              highlight: "Integrity, Care & Accountability.",
+              arabic: "الأمانة والصدق والإخلاص",
+            },
           ].map((item) => (
-            <div key={item.title} className="rounded-2xl bg-card p-7 shadow-card card-lift text-center">
+            <div
+              key={item.title}
+              className="flex flex-col rounded-2xl bg-card p-7 shadow-card card-lift text-center"
+            >
               {/* Icon circle background */}
               <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10">
                 <item.icon className="size-7 text-primary" aria-hidden="true" />
               </div>
               <h2 className="font-heading text-lg font-bold text-foreground">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.p1}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.p2}</p>
+              <div className="mt-auto pt-4">
+                <p className="text-sm font-semibold text-foreground">{item.highlight}</p>
+                <p className="mt-2 font-serif text-lg font-bold text-primary" dir="rtl" lang="ar">
+                  {item.arabic}
+                </p>
+              </div>
             </div>
           ))}
         </div>
