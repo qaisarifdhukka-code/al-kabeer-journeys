@@ -7,25 +7,29 @@ import { getPackages } from "@/data/packages";
 import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
+import { ZiyaratGuideSection } from "@/components/ZiyaratGuideSection";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/ziyarat/")({
   head: () => ({
     meta: [
-      { title: "Ziyarat Packages from Mumbai, Kolkata & Gujarat | AL-KABEER" },
+      { title: "Ziyarat Tour Packages from India | Makkah & Sacred Sites" },
       {
         name: "description",
         content:
-          "Find affordable Ziyarat packages from Mumbai, Kolkata and Gujarat. AL-KABEER Tours & Travels provides complete Ziyarat services.",
+          "Guided Ziyarat tour packages from Mumbai, Kolkata & Gujarat to historic Islamic sites in Makkah, Madinah & sacred destinations. Flights, hotels & scholar guides.",
       },
-      { property: "og:title", content: "Ziyarat Packages | AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "Ziyarat Tour Packages from India | AL-KABEER" },
       {
         property: "og:description",
         content:
-          "Ziyarat round the year with express, deluxe and extended itineraries. Complete arrangements for flights, hotels, and transport.",
+          "Guided Ziyarat tours to Makkah, Madinah, Baitul Muqaddas and sacred sites with complete flights, hotels, and AC transport.",
       },
+      { property: "og:url", content: canonicalUrl("/ziyarat") },
       { property: "og:image", content: IMG.hero },
       { name: "twitter:image", content: IMG.hero },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/ziyarat") }],
   }),
   component: ZiyaratIndex,
 });
@@ -70,6 +74,8 @@ function ZiyaratIndex() {
           </div>
         </FadeIn>
       </Section>
+
+      <ZiyaratGuideSection city={city} />
     </>
   );
 }

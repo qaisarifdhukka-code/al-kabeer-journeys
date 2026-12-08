@@ -18,25 +18,28 @@ import {
 } from "@/components/ui/carousel";
 import { FadeIn } from "@/components/FadeIn";
 import { HeroSlider } from "@/components/HeroSlider";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/")(({
   head: () => ({
     meta: [
-      { title: "AL-KABEER Tours & Travels | Hajj & Umrah from Mumbai, Kolkata, Gujarat" },
+      { title: "Hajj & Umrah Packages from India | AL-KABEER Tours Since 1994" },
       {
         name: "description",
         content:
-          "AL-KABEER Tours & Travels arranges Hajj and Umrah packages from Mumbai, Kolkata and Gujarat with hotels near the Haram, visas, guides and full support since 1994.",
+          "Govt-approved Hajj 2027 & Umrah 2026-27 packages from Mumbai, Kolkata & Gujarat. Hotels near Haram, flights, meals & experienced guides since 1994.",
       },
-      { property: "og:title", content: "AL-KABEER Tours & Travels | Hajj & Umrah Packages" },
+      { property: "og:title", content: "Hajj & Umrah Packages from India | AL-KABEER Tours Since 1994" },
       {
         property: "og:description",
         content:
-          "Government-approved Hajj and Umrah tour operator with dedicated departures from Mumbai, Kolkata and Gujarat.",
+          "Government-approved Hajj and Umrah tour operator with dedicated departures from Mumbai, Gujarat (Ankleshwar, Bharuch, Surat, Ahmedabad) and Kolkata.",
       },
+      { property: "og:url", content: canonicalUrl("/") },
       { property: "og:image", content: IMG.hero },
       { name: "twitter:image", content: IMG.hero },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/") }],
   }),
   component: HomePage,
 }));

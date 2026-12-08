@@ -3,24 +3,27 @@ import { BadgeCheck, Target, Eye } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { IMG } from "@/data/images";
 import { BRANCHES } from "@/data/site";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About AL-KABEER Tours & Travels | Hajj & Umrah Since 1994" },
+      { title: "About AL-KABEER Tours & Travels | Govt-Approved Since 1994" },
       {
         name: "description",
         content:
-          "AL-KABEER Tours & Travels has guided pilgrims for Hajj and Umrah since 1994, with offices in Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata and a team that travels with every group.",
+          "Serving Guests of Allah since 1994. Licensed Hajj & Umrah tour operator with branches in Mumbai, Ankleshwar (Gujarat) & Kolkata. 30+ years of trust.",
       },
-      { property: "og:title", content: "About AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "About AL-KABEER Tours & Travels | Govt-Approved Since 1994" },
       {
         property: "og:description",
-        content: "Three decades of arranging Hajj and Umrah for pilgrims across India.",
+        content: "Three decades of serving pilgrims across Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata.",
       },
+      { property: "og:url", content: canonicalUrl("/about") },
       { property: "og:image", content: IMG.madinah },
       { name: "twitter:image", content: IMG.madinah },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/about") }],
   }),
   component: AboutPage,
 });

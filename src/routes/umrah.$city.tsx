@@ -7,6 +7,25 @@ import { getPackageBranchLabel, getPackageCityLabel, type CityKey, isCityKey } f
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 import { ArrowLeft } from "lucide-react";
+import { canonicalUrl } from "@/lib/seo";
+
+const UMRAH_CITY_SEO: Record<CityKey, { title: string; description: string }> = {
+  mumbai: {
+    title: "Umrah Package from Mumbai 2026-27 | ₹98,000+ | AL-KABEER",
+    description:
+      "Book 15-day Budget (₹98,000), Deluxe (₹1,25,000) & Super Deluxe (₹1,70,000) Umrah packages from Mumbai. Flights, Saudi visa, meals & Ziyarat. Powai office.",
+  },
+  kolkata: {
+    title: "Umrah Package from Kolkata 2026-27 | ₹1,10,000+ | AL-KABEER",
+    description:
+      "Affordable 15-day Budget (₹1,10,000), Deluxe (₹1,35,000) & Super Deluxe (₹1,90,000) Umrah packages from Kolkata. Park Circus office with full guidance.",
+  },
+  gujarat: {
+    title: "Umrah Package from Gujarat, Ahmedabad & Surat | ₹98,000+",
+    description:
+      "Book 15-day Umrah packages from Gujarat (Ankleshwar, Bharuch, Surat & Ahmedabad) starting ₹98,000. Flights, Saudi visa, hotels, meals & guided Ziyarat.",
+  },
+};
 
 export const Route = createFileRoute("/umrah/$city")({
   loader: ({ params }) => {
@@ -16,17 +35,18 @@ export const Route = createFileRoute("/umrah/$city")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { city } = loaderData;
-    const label = getPackageCityLabel(city);
+    const seo = UMRAH_CITY_SEO[city];
+    const url = canonicalUrl(`/umrah/${city}`);
     return {
       meta: [
-        { title: `Umrah Packages from ${label} | AL-KABEER` },
-        {
-          name: "description",
-          content: `Find the best Umrah packages from ${label}. AL-KABEER Tours & Travels offers dedicated departures from ${label} with complete arrangements.`,
-        },
-        { property: "og:title", content: `Umrah Packages from ${label} | AL-KABEER` },
+        { title: seo.title },
+        { name: "description", content: seo.description },
+        { property: "og:title", content: seo.title },
+        { property: "og:description", content: seo.description },
+        { property: "og:url", content: url },
         { property: "og:image", content: IMG.umrah1 },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: UmrahCityPage,

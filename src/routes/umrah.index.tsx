@@ -7,25 +7,28 @@ import { getPackages } from "@/data/packages";
 import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/umrah/")({
   head: () => ({
     meta: [
-      { title: "Umrah Packages from Mumbai, Kolkata & Gujarat | AL-KABEER" },
+      { title: "Umrah Packages 2026-27 from India | ₹98,000+ | AL-KABEER" },
       {
         name: "description",
         content:
-          "Find affordable Umrah packages from Mumbai, Kolkata and Gujarat. AL-KABEER Tours & Travels provides complete Umrah services with hotels near Haram.",
+          "Affordable 15-day Budget, Deluxe & Super Deluxe Umrah packages from India starting at ₹98,000. Visa, flights, Makkah & Madinah hotels & Ziyarat since 1994.",
       },
-      { property: "og:title", content: "Umrah Packages | AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "Umrah Packages 2026-27 from India | ₹98,000+ | AL-KABEER" },
       {
         property: "og:description",
         content:
-          "Umrah round the year with express, deluxe and extended itineraries. Complete arrangements for flights, hotels, and transport.",
+          "15-day Budget, Deluxe and Super Deluxe Umrah packages from Mumbai, Gujarat and Kolkata. Complete arrangements for flights, visa, hotels, and Ziyarat.",
       },
+      { property: "og:url", content: canonicalUrl("/umrah") },
       { property: "og:image", content: IMG.umrah1 },
       { name: "twitter:image", content: IMG.umrah1 },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/umrah") }],
   }),
   component: UmrahIndex,
 });

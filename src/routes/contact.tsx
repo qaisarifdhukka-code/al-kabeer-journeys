@@ -4,24 +4,27 @@ import { MapPin, Phone, Mail, Clock, MessageCircle, Send, ChevronDown } from "lu
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { IMG } from "@/data/images";
 import { BRANCHES, SITE, whatsappLink } from "@/data/site";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact AL-KABEER Tours & Travels | Mumbai, Kolkata, Gujarat" },
+      { title: "Contact AL-KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
       {
         name: "description",
         content:
-          "Contact AL-KABEER Tours & Travels for Hajj and Umrah enquiries. Office addresses, phone numbers and WhatsApp for our Mumbai, Kolkata and Gujarat (Ankleshwar) branches.",
+          "Visit or call AL-KABEER Tours & Travels in Mumbai (Powai), Ankleshwar/Bharuch (Gujarat) or Kolkata (Park Circus). Call +91 97698 16712 for Hajj & Umrah.",
       },
-      { property: "og:title", content: "Contact AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "Contact AL-KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
       {
         property: "og:description",
         content: "Reach the branch nearest to you for Hajj and Umrah bookings.",
       },
+      { property: "og:url", content: canonicalUrl("/contact") },
       { property: "og:image", content: IMG.hero },
       { name: "twitter:image", content: IMG.hero },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/contact") }],
   }),
   component: ContactPage,
 });

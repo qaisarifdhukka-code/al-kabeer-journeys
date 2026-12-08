@@ -8,6 +8,25 @@ import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 import { HajjGallerySection } from "@/components/HajjGallerySection";
 import { ArrowLeft } from "lucide-react";
+import { canonicalUrl } from "@/lib/seo";
+
+const HAJJ_CITY_SEO: Record<CityKey, { title: string; description: string }> = {
+  mumbai: {
+    title: "Hajj Package 2027 from Mumbai | Prices & Dates | AL-KABEER",
+    description:
+      "Private Hajj 2027 packages from Mumbai starting at ₹6,70,000. 14, 17, 23, 30 & 37-day Golden, Silver & Budget tours. Visit our Powai, Mumbai head office.",
+  },
+  kolkata: {
+    title: "Hajj Package 2027 from Kolkata | Economy & Golden | AL-KABEER",
+    description:
+      "Book Hajj 2027 packages from Kolkata starting at ₹6,50,000 (37-day Economy) & ₹8,99,999 (30-day Golden). Park Circus, Kolkata branch with full guidance.",
+  },
+  gujarat: {
+    title: "Hajj Package 2027 from Gujarat, Bharuch & Surat | AL-KABEER",
+    description:
+      "Private Hajj 2027 packages from Gujarat (Ankleshwar, Bharuch, Surat & Ahmedabad) starting ₹6,70,000. Golden, Silver & Budget packages with Haram-side stay.",
+  },
+};
 
 export const Route = createFileRoute("/hajj/$city")({
   loader: ({ params }) => {
@@ -17,17 +36,18 @@ export const Route = createFileRoute("/hajj/$city")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { city } = loaderData;
-    const label = getPackageCityLabel(city);
+    const seo = HAJJ_CITY_SEO[city];
+    const url = canonicalUrl(`/hajj/${city}`);
     return {
       meta: [
-        { title: `Hajj Packages 2027 from ${label} | AL-KABEER` },
-        {
-          name: "description",
-          content: `Compare AL-KABEER Hajj 2027 packages from ${label}. Shifting, comprehensive and economy categories.`,
-        },
-        { property: "og:title", content: `Hajj Packages 2027 from ${label} | AL-KABEER Tours & Travels` },
+        { title: seo.title },
+        { name: "description", content: seo.description },
+        { property: "og:title", content: seo.title },
+        { property: "og:description", content: seo.description },
+        { property: "og:url", content: url },
         { property: "og:image", content: IMG.hajj2 },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: HajjCityPage,

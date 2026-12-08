@@ -12,6 +12,7 @@ import {
 import { getBranch, CITY_LABELS, whatsappLink, formatINR } from "@/data/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FadeIn } from "@/components/FadeIn";
+import { canonicalUrl, touristTripJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/packages/$slug")({
   loader: ({ params }) => {
@@ -25,17 +26,21 @@ export const Route = createFileRoute("/packages/$slug")({
     }
     const pkg = loaderData.pkg as TourPackage;
     const label = CITY_LABELS[pkg.city];
-    const title = `${pkg.title} from ${label} | AL-KABEER Tours & Travels`;
-    const description = `${pkg.days} days ${pkg.type === "hajj" ? "Hajj" : "Umrah"} package departing from ${pkg.departure}. Stay at ${pkg.hotelMakkah.name} in Makkah and ${pkg.hotelMadinah.name} in Madinah from ${formatINR(pkg.priceFrom)} per person.`;
+    const price = formatINR(pkg.priceFrom);
+    const title = `${pkg.title} from ${label} (${pkg.days} Days, ${price}) | AL-KABEER`;
+    const description = `Book ${pkg.title} from ${label} for ${pkg.days} days at ${price}. Stay at ${pkg.hotelMakkah.name} (Makkah) and ${pkg.hotelMadinah.name} (Madinah) with flights, visa & Ziyarat.`;
+    const url = canonicalUrl(`/packages/${pkg.slug}`);
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:url", content: url },
         { property: "og:image", content: pkg.image },
         { name: "twitter:image", content: pkg.image },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: PackageDetail,
@@ -49,6 +54,10 @@ function PackageDetail() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(touristTripJsonLd(pkg)) }}
+      />
       <PageBanner
         title={pkg.title}
         subtitle={`${pkg.days} days · Departs from ${pkg.departure} · ${pkg.season}`}

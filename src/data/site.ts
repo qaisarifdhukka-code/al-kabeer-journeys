@@ -15,6 +15,7 @@ export type Branch = {
 export const SITE = {
   name: "AL-KABEER Tours & Travels",
   shortName: "AL-KABEER",
+  url: "https://alkabeertours.com",
   tagline: "For Quality Touring Since 1994",
   description:
     "Government-approved Hajj and Umrah tour operator serving pilgrims from Mumbai, Kolkata and Gujarat since 1994.",

@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SITE } from "@/data/site";
+import { travelAgencyJsonLd } from "@/lib/seo";
 
 
 function NotFoundComponent() {
@@ -109,6 +110,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(travelAgencyJsonLd()) }}
+        />
       </head>
       <body>
         {children}

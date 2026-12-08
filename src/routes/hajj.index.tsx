@@ -8,25 +8,28 @@ import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 import { HajjGallerySection } from "@/components/HajjGallerySection";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/hajj/")({
   head: () => ({
     meta: [
-      { title: "Hajj Packages 2027 from Mumbai, Kolkata & Gujarat | AL-KABEER" },
+      { title: "Hajj Packages 2027 from India | Private Hajj | AL-KABEER" },
       {
         name: "description",
         content:
-          "Compare AL-KABEER Hajj 2027 packages — shifting, comprehensive and economy categories with departures from Mumbai, Kolkata and Ahmedabad.",
+          "Book Govt-approved Private Hajj 2027 packages from Mumbai, Kolkata & Gujarat. Golden, Silver & Budget options from ₹6,50,000 with flights, hotels & meals.",
       },
-      { property: "og:title", content: "Hajj Packages 2027 | AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "Hajj Packages 2027 from India | Private Hajj | AL-KABEER" },
       {
         property: "og:description",
         content:
-          "Hajj packages with hotels near the Haram, air-cooled Mina tents, guided Ziyarat and experienced group leaders.",
+          "Govt-approved Private Hajj 2027 packages with hotels near the Haram, air-cooled Mina tents, guided Ziyarat and experienced group leaders.",
       },
+      { property: "og:url", content: canonicalUrl("/hajj") },
       { property: "og:image", content: IMG.hajj2 },
       { name: "twitter:image", content: IMG.hajj2 },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/hajj") }],
   }),
   component: HajjIndex,
 });

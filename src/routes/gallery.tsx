@@ -9,24 +9,27 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { FadeIn } from "@/components/FadeIn";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery | AL-KABEER Tours & Travels Hajj & Umrah Groups" },
+      { title: "Hajj & Umrah Pilgrim Group Gallery | AL-KABEER Tours" },
       {
         name: "description",
         content:
-          "Photographs from AL-KABEER Hajj and Umrah groups in Makkah and Madinah, shared by pilgrims who travelled with us.",
+          "Photos from AL-KABEER Tours & Travels Hajj, Umrah & Ziyarat groups from Mumbai, Kolkata & Gujarat. 30+ years of memorable journeys since 1994.",
       },
-      { property: "og:title", content: "Gallery | AL-KABEER Tours & Travels" },
+      { property: "og:title", content: "Hajj & Umrah Pilgrim Group Gallery | AL-KABEER Tours" },
       {
         property: "og:description",
         content: "Moments from AL-KABEER Hajj and Umrah journeys.",
       },
+      { property: "og:url", content: canonicalUrl("/gallery") },
       { property: "og:image", content: IMG.umrah1 },
       { name: "twitter:image", content: IMG.umrah1 },
     ],
+    links: [{ rel: "canonical", href: canonicalUrl("/gallery") }],
   }),
   component: GalleryPage,
 });

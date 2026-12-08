@@ -6,7 +6,9 @@ import { getPackages } from "@/data/packages";
 import { getPackageBranchLabel, getPackageCityLabel, type CityKey, isCityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
+import { ZiyaratGuideSection } from "@/components/ZiyaratGuideSection";
 import { ArrowLeft } from "lucide-react";
+import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/ziyarat/$city")({
   loader: ({ params }) => {
@@ -17,16 +19,21 @@ export const Route = createFileRoute("/ziyarat/$city")({
     if (!loaderData) return {};
     const { city } = loaderData;
     const label = getPackageCityLabel(city);
+    const hasPackages = getPackages("ziyarat", city).length > 0;
+    const url = canonicalUrl(`/ziyarat/${city}`);
     return {
       meta: [
-        { title: `Ziyarat Packages from ${label} | AL-KABEER` },
+        { title: `Ziyarat Packages from ${label} | Guided Islamic Tours | AL-KABEER` },
         {
           name: "description",
-          content: `Find the best Ziyarat packages from ${label}. AL-KABEER Tours & Travels offers dedicated departures from ${label} with complete arrangements.`,
+          content: `Guided Ziyarat tour packages from ${label} to Makkah, Madinah & sacred Islamic sites. Flights, hotels, AC coaches & scholar guides.`,
         },
+        ...(hasPackages ? [] : [{ name: "robots", content: "noindex, follow" }]),
         { property: "og:title", content: `Ziyarat Packages from ${label} | AL-KABEER` },
+        { property: "og:url", content: url },
         { property: "og:image", content: IMG.hero },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: ZiyaratCityPage,
@@ -78,6 +85,8 @@ function ZiyaratCityPage() {
           </div>
         </FadeIn>
       </Section>
+
+      <ZiyaratGuideSection city={city} />
     </>
   );
 }
