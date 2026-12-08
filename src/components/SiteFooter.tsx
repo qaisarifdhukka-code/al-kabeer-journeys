@@ -1,27 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Youtube, Phone, Mail, MapPin } from "lucide-react";
 import { BRANCHES, SITE } from "@/data/site";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="flex items-center gap-3">
-            <div className="grid size-12 place-items-center rounded-xl bg-white p-1.5 shadow-sm">
-              <img
-                src="/images/LOGO/original-logo.png"
-                alt="AL-KABEER Logo"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <span className="leading-tight">
-              <span className="block font-heading text-lg font-extrabold">AL-KABEER</span>
-              <span className="block text-[10px] uppercase tracking-[0.18em] opacity-80">
-                Tours &amp; Travels
-              </span>
-            </span>
-          </div>
+          <BrandLogo variant="footer" />
           <p className="mt-4 text-sm leading-relaxed opacity-85">{SITE.description}</p>
           {/* Rounded-full social icon buttons */}
           <div className="mt-5 flex gap-3">
@@ -83,14 +70,25 @@ export function SiteFooter() {
             Packages by City
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
-            {BRANCHES.map((b) => (
-              <li key={b.key} className="space-y-1">
-                <p className="font-semibold">{b.city}</p>
+            {[
+              { label: "Mumbai / Gujarat", city: "mumbai" as const },
+              { label: "Kolkata", city: "kolkata" as const },
+            ].map((item) => (
+              <li key={item.city} className="space-y-1">
+                <p className="font-semibold">{item.label}</p>
                 <div className="flex gap-3 text-xs opacity-85">
-                  <Link to="/hajj" className="hover:text-gold transition-colors">
+                  <Link
+                    to="/hajj/$city"
+                    params={{ city: item.city }}
+                    className="hover:text-gold transition-colors"
+                  >
                     Hajj
                   </Link>
-                  <Link to="/umrah" className="hover:text-gold transition-colors">
+                  <Link
+                    to="/umrah/$city"
+                    params={{ city: item.city }}
+                    className="hover:text-gold transition-colors"
+                  >
                     Umrah
                   </Link>
                 </div>
@@ -110,9 +108,15 @@ export function SiteFooter() {
             </li>
             <li className="flex gap-2.5">
               <Phone className="mt-0.5 size-4 shrink-0 text-gold" />
-              <a href={`tel:${SITE.primaryPhone}`} className="hover:text-gold transition-colors">
-                {SITE.primaryPhone}
-              </a>
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <a href={`tel:${SITE.primaryPhone}`} className="hover:text-gold transition-colors">
+                  {SITE.primaryPhone}
+                </a>
+                <span className="opacity-60">/</span>
+                <a href={`tel:${SITE.secondaryPhone}`} className="hover:text-gold transition-colors">
+                  {SITE.secondaryPhone}
+                </a>
+              </div>
             </li>
             <li className="flex gap-2.5">
               <Mail className="mt-0.5 size-4 shrink-0 text-gold" />
@@ -127,7 +131,7 @@ export function SiteFooter() {
       <div className="border-t border-primary-foreground/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs opacity-80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-          <p>{SITE.tagline} · Demo contact details shown</p>
+          <p>{SITE.tagline}</p>
         </div>
       </div>
     </footer>

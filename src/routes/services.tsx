@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Plane, FileCheck, BedDouble, Bus, Compass, Wallet } from "lucide-react";
+import { Building2, Bus, Compass, Landmark, Plane, Star } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { IMG } from "@/data/images";
 
@@ -10,12 +10,12 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Visa processing, air ticketing, hotels near the Haram, Ziyarat transport, group leaders and flexible payment plans for Hajj and Umrah pilgrims.",
+          "Hajj and Umrah packages, Ziyarat packages, Dubai package, Baitul Muqaddas package, ticket, visa & hotel booking, and Makkah–Madinah transport by AL-KABEER Tours & Travels.",
       },
       { property: "og:title", content: "Our Services | AL-KABEER Tours & Travels" },
       {
         property: "og:description",
-        content: "Everything AL-KABEER arranges for your Hajj and Umrah journey.",
+        content: "Everything AL-KABEER arranges for your Hajj, Umrah, Ziyarat and international travel.",
       },
       { property: "og:image", content: IMG.banner },
       { name: "twitter:image", content: IMG.banner },
@@ -25,12 +25,36 @@ export const Route = createFileRoute("/services")({
 });
 
 const SERVICES = [
-  { icon: FileCheck, title: "Visa processing", text: "Complete Saudi Hajj and Umrah visa applications, biometrics guidance and document verification handled by our office." },
-  { icon: Plane, title: "Air ticketing", text: "Group and individual bookings from Mumbai, Kolkata and Ahmedabad on direct and connecting flights." },
-  { icon: BedDouble, title: "Hotel bookings", text: "Rooms in Makkah and Madinah from economy to five-star, selected for distance from the Haram." },
-  { icon: Bus, title: "Ground transport", text: "Air-conditioned coaches for airport transfers, the Makkah–Madinah route and all Ziyarat visits." },
-  { icon: Compass, title: "Guided Ziyarat", text: "Historic site visits in Makkah and Madinah with a guide who explains the significance of each place." },
-  { icon: Wallet, title: "Flexible payments", text: "Book with an advance and pay the balance in instalments before departure, with written receipts." },
+  {
+    icon: Star,
+    title: "Hajj And Umrah Packages",
+    text: "Complete Golden, Silver and Budget Hajj and Umrah packages with experienced group leaders, flights, hotels near the Haram and meals.",
+  },
+  {
+    icon: Compass,
+    title: "Ziyarat Packages",
+    text: "Guided Ziyarat tours to historic Islamic sites in Makkah, Madinah and sacred destinations with knowledgeable scholars and group coordinators.",
+  },
+  {
+    icon: Building2,
+    title: "Dubai Package",
+    text: "Curated Dubai holiday and stopover packages with flights, visa assistance, comfortable hotel stays and city sightseeing.",
+  },
+  {
+    icon: Landmark,
+    title: "Baitul Muqaddas Package",
+    text: "Well-organized Baitul Muqaddas (Al-Aqsa) spiritual journeys with complete travel, accommodation and guided Ziyarat arrangements.",
+  },
+  {
+    icon: Plane,
+    title: "Ticket, Visa & Hotel Booking",
+    text: "Air ticketing, Saudi & international visa processing, and Makkah–Madinah or international hotel bookings handled under one roof.",
+  },
+  {
+    icon: Bus,
+    title: "Makkah & Madinah Transport",
+    text: "Air-conditioned coaches and private transfers for Jeddah/Madinah airport pickups, Haramain routes and all local Ziyarat travel.",
+  },
 ];
 
 function ServicesPage() {

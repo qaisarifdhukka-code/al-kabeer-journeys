@@ -1,4 +1,6 @@
-import { whatsappLink } from "@/data/site";
+import { useState, useEffect, useRef } from "react";
+import { X, MessageCircle, ArrowUpRight } from "lucide-react";
+import { getBranch, whatsappLink } from "@/data/site";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -13,16 +15,109 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
+const WHATSAPP_OPTIONS = [
+  {
+    id: "mumbai-gujarat",
+    label: "Mumbai / Gujarat",
+    subtitle: "+91 97698 16712",
+    number: getBranch("mumbai").whatsapp,
+    message:
+      "Assalamu alaikum, I would like to know more about AL-KABEER Hajj and Umrah packages (Mumbai / Gujarat).",
+  },
+  {
+    id: "kolkata",
+    label: "Kolkata",
+    subtitle: "+91 95943 05786",
+    number: getBranch("kolkata").whatsapp,
+    message:
+      "Assalamu alaikum, I would like to know more about AL-KABEER Hajj and Umrah packages (Kolkata).",
+  },
+];
+
 export function FloatingWhatsApp() {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, [open]);
+
   return (
-    <a
-      href={whatsappLink("Assalamu alaikum, I would like to know more about AL-KABEER Hajj and Umrah packages.")}
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="pulse-ring fixed bottom-5 right-5 z-50 flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#128C7E] p-4 text-white shadow-lg transition-all hover:shadow-xl hover:scale-110"
-    >
-      <WhatsAppIcon className="size-8" aria-hidden="true" />
-    </a>
+    <div ref={containerRef} className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+      {open && (
+        <div
+          role="dialog"
+          aria-label="Choose WhatsApp branch"
+          className="w-72 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-200"
+        >
+          <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
+            <div className="flex items-center gap-2">
+              <MessageCircle className="size-4 text-gold" aria-hidden="true" />
+              <div>
+                <p className="font-heading text-xs font-bold uppercase tracking-wider">
+                  Chat on WhatsApp
+                </p>
+                <p className="text-[11px] opacity-85">Select your city office</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close WhatsApp options"
+              className="rounded-full p-1 text-primary-foreground/80 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-2 p-3">
+            {WHATSAPP_OPTIONS.map((opt) => (
+              <a
+                key={opt.id}
+                href={whatsappLink(opt.message, opt.number)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className="group flex items-center justify-between rounded-xl border border-border bg-background px-3.5 py-2.5 transition-all hover:border-[#25D366] hover:bg-[#25D366]/5"
+              >
+                <div>
+                  <p className="font-heading text-sm font-bold text-foreground group-hover:text-primary">
+                    {opt.label}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{opt.subtitle}</p>
+                </div>
+                <span className="grid size-8 place-items-center rounded-full bg-[#25D366]/15 text-[#128C7E] transition-colors group-hover:bg-[#25D366] group-hover:text-white">
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-label="Chat with us on WhatsApp"
+        className="pulse-ring flex items-center justify-center rounded-full bg-[#25D366] p-4 text-white shadow-lg transition-all hover:scale-110 hover:bg-[#128C7E] hover:shadow-xl"
+      >
+        {open ? <X className="size-8" aria-hidden="true" /> : <WhatsAppIcon className="size-8" aria-hidden="true" />}
+      </button>
+    </div>
   );
 }

@@ -4,9 +4,10 @@ import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { PackageCard } from "@/components/PackageCard";
 import { CityTabs } from "@/components/CityTabs";
 import { getPackages } from "@/data/packages";
-import { getBranch, CITY_LABELS, type CityKey } from "@/data/site";
+import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
+import { HajjGallerySection } from "@/components/HajjGallerySection";
 
 export const Route = createFileRoute("/hajj/")({
   head: () => ({
@@ -33,9 +34,9 @@ export const Route = createFileRoute("/hajj/")({
 function HajjIndex() {
   const [city, setCity] = React.useState<CityKey>("mumbai");
   
-  const branch = getBranch(city);
+  const branchLabel = getPackageBranchLabel(city);
   const packages = getPackages("hajj", city);
-  const label = CITY_LABELS[city];
+  const label = getPackageCityLabel(city);
 
   // Client wants Golden, Silver, Budget categories
   const categories = ["Golden", "Silver", "Budget"] as const;
@@ -57,7 +58,7 @@ function HajjIndex() {
     <>
       <PageBanner
         title={`Hajj Packages`}
-        subtitle={`Departures arranged by our ${branch.label} for Hajj 2027.`}
+        subtitle={`Departures arranged by our ${branchLabel} for Hajj 2027.`}
         image={IMG.hajj1}
         crumb={`Hajj`}
       />
@@ -105,37 +106,7 @@ function HajjIndex() {
         </FadeIn>
       </Section>
 
-      {/* Hajio ka Feedback / Videos Section */}
-      <Section tone="surface">
-        <SectionHeading
-          eyebrow="Pilgrim Experiences"
-          title="Pilgrim Feedback & Videos"
-          intro="Watch testimonials and experiences from our previous pilgrims who travelled with AL-KABEER."
-        />
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* Demo Video Placeholders */}
-          {[1, 2, 3].map((v) => (
-            <div key={v} className="overflow-hidden rounded-xl bg-card shadow-card group cursor-pointer relative">
-              <img
-                src={IMG.banner}
-                alt={`Video testimonial ${v}`}
-                className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80"
-              />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex size-14 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm group-hover:bg-gold group-hover:text-black transition-colors">
-                  <svg className="size-6 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </div>
-              <div className="p-4">
-                <h3 className="font-bold text-foreground text-sm">Pilgrim Feedback {v}</h3>
-                <p className="text-xs text-muted-foreground mt-1">Experience of Hajj 2026</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <HajjGallerySection />
     </>
   );
 }

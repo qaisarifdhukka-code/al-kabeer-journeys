@@ -3,7 +3,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { PackageCard } from "@/components/PackageCard";
 import { getPackages } from "@/data/packages";
-import { getBranch, CITY_LABELS, type CityKey, isCityKey } from "@/data/site";
+import { getPackageBranchLabel, getPackageCityLabel, type CityKey, isCityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 import { ArrowLeft } from "lucide-react";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/ziyarat/$city")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const { city } = loaderData;
-    const label = CITY_LABELS[city];
+    const label = getPackageCityLabel(city);
     return {
       meta: [
         { title: `Ziyarat Packages from ${label} | AL-KABEER` },
@@ -35,15 +35,15 @@ export const Route = createFileRoute("/ziyarat/$city")({
 function ZiyaratCityPage() {
   const { city } = Route.useLoaderData() as { city: CityKey };
   
-  const branch = getBranch(city);
+  const branchLabel = getPackageBranchLabel(city);
   const packages = getPackages("ziyarat", city);
-  const label = CITY_LABELS[city];
+  const label = getPackageCityLabel(city);
 
   return (
     <>
       <PageBanner
         title={`Ziyarat Packages from ${label}`}
-        subtitle={`Departures arranged by our ${branch.label}.`}
+        subtitle={`Departures arranged by our ${branchLabel}.`}
         image={IMG.hero}
         crumb={`Ziyarat — ${label}`}
       />

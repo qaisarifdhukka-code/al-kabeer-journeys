@@ -8,11 +8,11 @@ import { BRANCHES, SITE, whatsappLink } from "@/data/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact AL-KABEER Tours & Travels | Mumbai, Kolkata, Ahmedabad" },
+      { title: "Contact AL-KABEER Tours & Travels | Mumbai, Kolkata, Gujarat" },
       {
         name: "description",
         content:
-          "Contact AL-KABEER Tours & Travels for Hajj and Umrah enquiries. Office addresses, phone numbers and WhatsApp for our Mumbai, Kolkata and Ahmedabad branches.",
+          "Contact AL-KABEER Tours & Travels for Hajj and Umrah enquiries. Office addresses, phone numbers and WhatsApp for our Mumbai, Kolkata and Gujarat (Ankleshwar) branches.",
       },
       { property: "og:title", content: "Contact AL-KABEER Tours & Travels" },
       {
@@ -335,6 +335,12 @@ function ContactPage() {
               className="rounded-full bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-foreground transition-all hover:bg-gold/85 hover:shadow-lg"
             >
               Call {SITE.primaryPhone}
+            </a>
+            <a
+              href={`tel:${SITE.secondaryPhone}`}
+              className="rounded-full bg-gold px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-foreground transition-all hover:bg-gold/85 hover:shadow-lg"
+            >
+              Call {SITE.secondaryPhone}
             </a>
             <a
               href={`mailto:${SITE.email}`}

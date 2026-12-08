@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Star, CalendarDays, Plane, BedDouble, Users, ArrowRight } from "lucide-react";
 import type { TourPackage } from "@/data/packages";
-import { CITY_LABELS, formatINR, getBranch, whatsappLink } from "@/data/site";
+import { formatINR, getBranch, getPackageCityLabel, whatsappLink } from "@/data/site";
 
 export function PackageCard({ pkg }: { pkg: TourPackage }) {
   const branch = getBranch(pkg.city);
-  const message = `Assalamu alaikum, I am interested in the "${pkg.title}" (${CITY_LABELS[pkg.city]} departure) — starting ${formatINR(pkg.priceFrom)}. Please share the details.`;
+  const cityLabel = getPackageCityLabel(pkg.city);
+  const message = `Assalamu alaikum, I am interested in the "${pkg.title}" (${cityLabel} departure) — starting ${formatINR(pkg.priceFrom)}. Please share the details.`;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl bg-card shadow-lg hover:shadow-xl transition-all duration-300 border border-border/50 group">
@@ -13,7 +14,7 @@ export function PackageCard({ pkg }: { pkg: TourPackage }) {
       <div className="relative overflow-hidden">
         <img
           src={pkg.image}
-          alt={`${pkg.title} — ${CITY_LABELS[pkg.city]} departure`}
+          alt={`${pkg.title} — ${cityLabel} departure`}
           loading="lazy"
           className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -21,7 +22,7 @@ export function PackageCard({ pkg }: { pkg: TourPackage }) {
           {pkg.badge}
         </span>
         <span className="absolute bottom-3 right-3 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary-foreground shadow-sm">
-          {CITY_LABELS[pkg.city]}
+          {cityLabel}
         </span>
       </div>
 

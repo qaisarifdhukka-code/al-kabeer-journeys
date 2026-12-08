@@ -17,6 +17,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { FadeIn } from "@/components/FadeIn";
+import { HeroSlider } from "@/components/HeroSlider";
 
 export const Route = createFileRoute("/")(({
   head: () => ({
@@ -84,46 +85,8 @@ function HomePage() {
 
   return (
     <>
-      {/* ── Hero (Classic Full-Bleed Style) ── */}
-      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20 flex items-center justify-center">
-        {/* Full bleed background image */}
-        <div className="absolute inset-0">
-          <img
-            src={IMG.hajj2}
-            alt="Pilgrims performing Tawaf around the Kaaba"
-            className="w-full h-full object-cover object-center brightness-[1.15] contrast-[1.1]"
-          />
-          {/* Soft overlay just enough for text readability, avoiding dullness */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70 mix-blend-multiply" />
-        </div>
-        
-        <div className="mx-auto max-w-7xl px-4 relative z-10 flex flex-col items-center text-center">
-          <p className="font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.3em] text-gold drop-shadow-md">
-            {SITE.tagline}
-          </p>
-          <h1 className="mt-4 font-display text-5xl font-bold leading-tight sm:text-6xl lg:text-7xl text-white drop-shadow-xl">
-            Hajj &amp; Umrah<br />
-            <span className="text-gold italic drop-shadow-xl">Journeys with Care</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/95 sm:text-base lg:text-lg drop-shadow-md font-medium">
-            {SITE.name} serves pilgrims from Mumbai, Kolkata and Gujarat with dedicated departures, hotels close to the Haram and a team that stays with you from enquiry to return.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/hajj"
-              className="rounded-full bg-gold px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-primary-foreground shadow-lg transition-all hover:bg-gold/90 hover:shadow-xl hover:-translate-y-0.5"
-            >
-              Hajj packages
-            </Link>
-            <Link
-              to="/umrah"
-              className="rounded-full border-2 border-white/80 bg-black/20 px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-white backdrop-blur-sm shadow-lg transition-all hover:bg-white/10 hover:border-white hover:-translate-y-0.5"
-            >
-              Umrah packages
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── Hero (Arched Split Slider) ── */}
+      <HeroSlider />
 
 
 
@@ -415,6 +378,12 @@ function HomePage() {
               className="rounded-full border border-primary-foreground/60 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-all hover:bg-primary-foreground/15"
             >
               Call {SITE.primaryPhone}
+            </a>
+            <a
+              href={`tel:${SITE.secondaryPhone}`}
+              className="rounded-full border border-primary-foreground/60 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-all hover:bg-primary-foreground/15"
+            >
+              Call {SITE.secondaryPhone}
             </a>
           </div>
         </div>

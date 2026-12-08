@@ -438,8 +438,8 @@
       "seatsLeft": 15,
       "image": "hajj1",
       "itinerary": "hajj-silver-30",
-      "priceFrom": 810000,
-      "priceOld": 830000,
+      "priceFrom": 835000,
+      "priceOld": 855000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
         "name": "Makarim Ajyad Makkah",
@@ -454,7 +454,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 810000
+          "price": 835000
         },
         {
           "type": "3 Bed Sharing",
@@ -486,7 +486,7 @@
       "seatsLeft": 12,
       "image": "hajj2",
       "itinerary": "hajj-silver-23",
-      "priceFrom": 785000,
+      "priceFrom": 790000,
       "priceOld": 805000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
@@ -502,7 +502,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 785000
+          "price": 790000
         },
         {
           "type": "3 Bed Sharing",
@@ -534,7 +534,7 @@
       "seatsLeft": 20,
       "image": "hajj3",
       "itinerary": "hajj-budget-37",
-      "priceFrom": 660000,
+      "priceFrom": 670000,
       "priceOld": 680000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
@@ -550,7 +550,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 660000
+          "price": 670000
         },
         {
           "type": "3 Bed Sharing",
@@ -774,8 +774,8 @@
       "seatsLeft": 15,
       "image": "hajj1",
       "itinerary": "hajj-silver-30",
-      "priceFrom": 810000,
-      "priceOld": 830000,
+      "priceFrom": 835000,
+      "priceOld": 855000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
         "name": "Makarim Ajyad Makkah",
@@ -790,7 +790,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 810000
+          "price": 835000
         },
         {
           "type": "3 Bed Sharing",
@@ -822,7 +822,7 @@
       "seatsLeft": 12,
       "image": "hajj2",
       "itinerary": "hajj-silver-23",
-      "priceFrom": 785000,
+      "priceFrom": 790000,
       "priceOld": 805000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
@@ -838,7 +838,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 785000
+          "price": 790000
         },
         {
           "type": "3 Bed Sharing",
@@ -870,7 +870,7 @@
       "seatsLeft": 20,
       "image": "hajj3",
       "itinerary": "hajj-budget-37",
-      "priceFrom": 660000,
+      "priceFrom": 670000,
       "priceOld": 680000,
       "meals": "Daily 3 Time Buffet System Food",
       "hotelMakkah": {
@@ -886,7 +886,7 @@
       "sharing": [
         {
           "type": "4 Bed Sharing",
-          "price": 660000
+          "price": 670000
         },
         {
           "type": "3 Bed Sharing",
@@ -1005,46 +1005,46 @@
       "slug": "15-days-deluxe-umrah-mumbai",
       "type": "umrah",
       "city": "mumbai",
-      "title": "15 Days Deluxe Umrah Package",
+      "title": "15 Days Budget Umrah Package",
       "days": 15,
-      "departure": "Mumbai (BOM)",
+      "departure": "Mumbai / Gujarat",
       "season": "Umrah 2026-27",
-      "badge": "Most Popular",
-      "seatsLeft": 15,
-      "image": "umrah1",
+      "badge": "Budget Friendly",
+      "seatsLeft": 20,
+      "image": "umrah3",
       "itinerary": "umrah-deluxe",
-      "priceFrom": 129000,
-      "priceOld": 145000,
+      "priceFrom": 98000,
+      "priceOld": 108000,
       "meals": "Breakfast & dinner",
       "hotelMakkah": {
-        "name": "Pullman Zamzam",
-        "stars": 5,
-        "distance": "10Clock Tower Complex"
+        "name": "Tara Ajyad",
+        "stars": 3,
+        "distance": "Short walk / shuttle to Haram"
       },
       "hotelMadinah": {
-        "name": "Anwar Al Madinah Movenpick",
-        "stars": 5,
-        "distance": "Facing the Haram"
+        "name": "Haya Salam Silver",
+        "stars": 3,
+        "distance": "Short walk to Haram"
       },
       "sharing": [
         {
           "type": "Quad sharing",
-          "price": 129000
+          "price": 98000
         },
         {
           "type": "Triple sharing",
-          "price": 142000
+          "price": 106000
         },
         {
           "type": "Double sharing",
-          "price": 165000
+          "price": 120000
         }
       ],
       "highlights": [
-        "Five-star hotels beside both Harams",
+        "15 days complete Umrah itinerary",
+        "Tara Ajyad (Makkah) & Haya Salam Silver (Madinah)",
         "Guided Umrah and full Ziyarat",
-        "Visa, insurance and Zamzam included",
-        "Direct flight from Mumbai"
+        "Visa, insurance and Zamzam included"
       ]
     },
     {
@@ -1052,261 +1052,26 @@
       "slug": "20-days-extended-deluxe-umrah-mumbai",
       "type": "umrah",
       "city": "mumbai",
-      "title": "20 Days Extended Deluxe Package",
-      "days": 20,
-      "departure": "Mumbai (BOM)",
-      "season": "Umrah 2026-27",
-      "badge": "Long Stay",
-      "seatsLeft": 12,
-      "image": "umrah2",
-      "itinerary": "umrah-extended",
-      "priceFrom": 158000,
-      "priceOld": 172000,
-      "meals": "Breakfast & dinner",
-      "hotelMakkah": {
-        "name": "Hilton Suites Makkah",
-        "stars": 5,
-        "distance": "25Clock Tower Complex"
-      },
-      "hotelMadinah": {
-        "name": "Frontel Al Harithia",
-        "stars": 5,
-        "distance": "20Clock Tower Complex"
-      },
-      "sharing": [
-        {
-          "type": "Quad sharing",
-          "price": 158000
-        },
-        {
-          "type": "Triple sharing",
-          "price": 172000
-        },
-        {
-          "type": "Double sharing",
-          "price": 198000
-        }
-      ],
-      "highlights": [
-        "8 nights Makkah and 8 nights Madinah",
-        "Second Umrah from Masjid Ayesha",
-        "Ziyarat in air-conditioned coaches",
-        "Ideal for families and senior pilgrims"
-      ]
-    },
-    {
-      "id": "umm3",
-      "slug": "10-days-express-umrah-mumbai",
-      "type": "umrah",
-      "city": "mumbai",
-      "title": "10 Days Express Umrah Package",
-      "days": 10,
-      "departure": "Mumbai (BOM)",
-      "season": "Umrah 2026-27",
-      "badge": "Quick Trip",
-      "seatsLeft": 25,
-      "image": "umrah3",
-      "itinerary": "umrah-express",
-      "priceFrom": 89000,
-      "priceOld": 98000,
-      "meals": "Breakfast & dinner",
-      "hotelMakkah": {
-        "name": "Al Kiswah Towers",
-        "stars": 3,
-        "distance": "1.2 km, shuttle service"
-      },
-      "hotelMadinah": {
-        "name": "Rawdat Al Aqeeq",
-        "stars": 3,
-        "distance": "50Clock Tower Complex"
-      },
-      "sharing": [
-        {
-          "type": "Quad sharing",
-          "price": 89000
-        },
-        {
-          "type": "Triple sharing",
-          "price": 96000
-        },
-        {
-          "type": "Double sharing",
-          "price": 112000
-        }
-      ],
-      "highlights": [
-        "Short leave-friendly itinerary",
-        "Umrah on the day of arrival",
-        "Shuttle service to the Haram",
-        "Visa and insurance included"
-      ]
-    },
-    {
-      "id": "umk1",
-      "slug": "15-days-deluxe-umrah-kolkata",
-      "type": "umrah",
-      "city": "kolkata",
       "title": "15 Days Deluxe Umrah Package",
       "days": 15,
-      "departure": "Kolkata (CCU)",
+      "departure": "Mumbai / Gujarat",
       "season": "Umrah 2026-27",
       "badge": "Most Popular",
-      "seatsLeft": 14,
-      "image": "umrah1",
-      "itinerary": "umrah-deluxe",
-      "priceFrom": 135000,
-      "priceOld": 149000,
-      "meals": "Breakfast & dinner",
-      "hotelMakkah": {
-        "name": "Pullman Zamzam",
-        "stars": 5,
-        "distance": "10Clock Tower Complex"
-      },
-      "hotelMadinah": {
-        "name": "Anwar Al Madinah Movenpick",
-        "stars": 5,
-        "distance": "Facing the Haram"
-      },
-      "sharing": [
-        {
-          "type": "Quad sharing",
-          "price": 135000
-        },
-        {
-          "type": "Triple sharing",
-          "price": 148000
-        },
-        {
-          "type": "Double sharing",
-          "price": 172000
-        }
-      ],
-      "highlights": [
-        "Five-star hotels beside both Harams",
-        "Bengali speaking guide",
-        "Visa, insurance and Zamzam included",
-        "Connecting flight via Dubai or Doha"
-      ]
-    },
-    {
-      "id": "umk2",
-      "slug": "20-days-extended-deluxe-umrah-kolkata",
-      "type": "umrah",
-      "city": "kolkata",
-      "title": "20 Days Extended Deluxe Package",
-      "days": 20,
-      "departure": "Kolkata (CCU)",
-      "season": "Umrah 2026-27",
-      "badge": "Long Stay",
-      "seatsLeft": 10,
-      "image": "umrah2",
-      "itinerary": "umrah-extended",
-      "priceFrom": 164000,
-      "priceOld": 178000,
-      "meals": "Breakfast & dinner",
-      "hotelMakkah": {
-        "name": "Hilton Suites Makkah",
-        "stars": 5,
-        "distance": "25Clock Tower Complex"
-      },
-      "hotelMadinah": {
-        "name": "Frontel Al Harithia",
-        "stars": 5,
-        "distance": "20Clock Tower Complex"
-      },
-      "sharing": [
-        {
-          "type": "Quad sharing",
-          "price": 164000
-        },
-        {
-          "type": "Triple sharing",
-          "price": 178000
-        },
-        {
-          "type": "Double sharing",
-          "price": 205000
-        }
-      ],
-      "highlights": [
-        "8 nights Makkah and 8 nights Madinah",
-        "Second Umrah from Masjid Ayesha",
-        "Bengali meal options",
-        "Group leader from our Kolkata office"
-      ]
-    },
-    {
-      "id": "umk3",
-      "slug": "10-days-express-umrah-kolkata",
-      "type": "umrah",
-      "city": "kolkata",
-      "title": "10 Days Express Umrah Package",
-      "days": 10,
-      "departure": "Kolkata (CCU)",
-      "season": "Umrah 2026-27",
-      "badge": "Quick Trip",
-      "seatsLeft": 22,
-      "image": "umrah3",
-      "itinerary": "umrah-express",
-      "priceFrom": 94000,
-      "priceOld": 104000,
-      "meals": "Breakfast & dinner",
-      "hotelMakkah": {
-        "name": "Al Kiswah Towers",
-        "stars": 3,
-        "distance": "1.2 km, shuttle service"
-      },
-      "hotelMadinah": {
-        "name": "Rawdat Al Aqeeq",
-        "stars": 3,
-        "distance": "50Clock Tower Complex"
-      },
-      "sharing": [
-        {
-          "type": "Quad sharing",
-          "price": 94000
-        },
-        {
-          "type": "Triple sharing",
-          "price": 101000
-        },
-        {
-          "type": "Double sharing",
-          "price": 118000
-        }
-      ],
-      "highlights": [
-        "Short leave-friendly itinerary",
-        "Umrah on the day of arrival",
-        "Shuttle service to the Haram",
-        "Visa and insurance included"
-      ]
-    },
-    {
-      "id": "umg1",
-      "slug": "15-days-deluxe-umrah-gujarat",
-      "type": "umrah",
-      "city": "gujarat",
-      "title": "15 Days Deluxe Umrah Package",
-      "days": 15,
-      "departure": "Ahmedabad (AMD)",
-      "season": "Umrah 2026-27",
-      "badge": "Most Popular",
-      "seatsLeft": 16,
+      "seatsLeft": 15,
       "image": "umrah1",
       "itinerary": "umrah-deluxe",
       "priceFrom": 125000,
-      "priceOld": 139000,
+      "priceOld": 138000,
       "meals": "Breakfast & dinner",
       "hotelMakkah": {
-        "name": "Pullman Zamzam",
-        "stars": 5,
-        "distance": "10Clock Tower Complex"
+        "name": "Azka Al Safa",
+        "stars": 4,
+        "distance": "Short walk to Haram"
       },
       "hotelMadinah": {
-        "name": "Anwar Al Madinah Movenpick",
-        "stars": 5,
-        "distance": "Facing the Haram"
+        "name": "Haya Plaza",
+        "stars": 3,
+        "distance": "Short walk to Haram"
       },
       "sharing": [
         {
@@ -1319,14 +1084,249 @@
         },
         {
           "type": "Double sharing",
-          "price": 160000
+          "price": 158000
         }
       ],
       "highlights": [
-        "Five-star hotels beside both Harams",
-        "Gujarati speaking guide",
+        "Azka Al Safa (Makkah) & Haya Plaza (Madinah)",
+        "Guided Umrah and full Ziyarat",
         "Visa, insurance and Zamzam included",
-        "Pick-up from Surat and Vadodara"
+        "Departures from Mumbai & Gujarat"
+      ]
+    },
+    {
+      "id": "umm3",
+      "slug": "10-days-express-umrah-mumbai",
+      "type": "umrah",
+      "city": "mumbai",
+      "title": "15 Days Super Deluxe Umrah Package",
+      "days": 15,
+      "departure": "Mumbai / Gujarat",
+      "season": "Umrah 2026-27",
+      "badge": "Super Deluxe",
+      "seatsLeft": 12,
+      "image": "umrah2",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 170000,
+      "priceOld": 185000,
+      "meals": "Breakfast & dinner",
+      "hotelMakkah": {
+        "name": "Clock Tower",
+        "stars": 5,
+        "distance": "Facing the Haram"
+      },
+      "hotelMadinah": {
+        "name": "Haya Plaza",
+        "stars": 3,
+        "distance": "Short walk to Haram"
+      },
+      "sharing": [
+        {
+          "type": "Quad sharing",
+          "price": 170000
+        },
+        {
+          "type": "Triple sharing",
+          "price": 186000
+        },
+        {
+          "type": "Double sharing",
+          "price": 212000
+        }
+      ],
+      "highlights": [
+        "5-star Clock Tower stay in Makkah",
+        "Haya Plaza accommodation in Madinah",
+        "Guided Umrah and full Ziyarat",
+        "Visa, insurance and Zamzam included"
+      ]
+    },
+    {
+      "id": "umk1",
+      "slug": "15-days-deluxe-umrah-kolkata",
+      "type": "umrah",
+      "city": "kolkata",
+      "title": "15 Days Budget Umrah Package",
+      "days": 15,
+      "departure": "Kolkata (CCU)",
+      "season": "Umrah 2026-27",
+      "badge": "Budget Friendly",
+      "seatsLeft": 20,
+      "image": "umrah3",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 110000,
+      "priceOld": 120000,
+      "meals": "Breakfast & dinner",
+      "hotelMakkah": {
+        "name": "Tara Ajyad",
+        "stars": 3,
+        "distance": "Short walk / shuttle to Haram"
+      },
+      "hotelMadinah": {
+        "name": "Haya Salam Silver",
+        "stars": 3,
+        "distance": "Short walk to Haram"
+      },
+      "sharing": [
+        {
+          "type": "Quad sharing",
+          "price": 110000
+        },
+        {
+          "type": "Triple sharing",
+          "price": 119000
+        },
+        {
+          "type": "Double sharing",
+          "price": 135000
+        }
+      ],
+      "highlights": [
+        "15 days complete Umrah itinerary",
+        "Tara Ajyad (Makkah) & Haya Salam Silver (Madinah)",
+        "Guided Umrah and full Ziyarat",
+        "Group leader from our Kolkata office"
+      ]
+    },
+    {
+      "id": "umk2",
+      "slug": "20-days-extended-deluxe-umrah-kolkata",
+      "type": "umrah",
+      "city": "kolkata",
+      "title": "15 Days Deluxe Umrah Package",
+      "days": 15,
+      "departure": "Kolkata (CCU)",
+      "season": "Umrah 2026-27",
+      "badge": "Most Popular",
+      "seatsLeft": 14,
+      "image": "umrah1",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 135000,
+      "priceOld": 148000,
+      "meals": "Breakfast & dinner",
+      "hotelMakkah": {
+        "name": "Azka Al Safa",
+        "stars": 4,
+        "distance": "Short walk to Haram"
+      },
+      "hotelMadinah": {
+        "name": "Haya Plaza",
+        "stars": 3,
+        "distance": "Short walk to Haram"
+      },
+      "sharing": [
+        {
+          "type": "Quad sharing",
+          "price": 135000
+        },
+        {
+          "type": "Triple sharing",
+          "price": 148000
+        },
+        {
+          "type": "Double sharing",
+          "price": 170000
+        }
+      ],
+      "highlights": [
+        "Azka Al Safa (Makkah) & Haya Plaza (Madinah)",
+        "Bengali speaking guide",
+        "Visa, insurance and Zamzam included",
+        "Departure from Kolkata (CCU)"
+      ]
+    },
+    {
+      "id": "umk3",
+      "slug": "10-days-express-umrah-kolkata",
+      "type": "umrah",
+      "city": "kolkata",
+      "title": "15 Days Super Deluxe Umrah Package",
+      "days": 15,
+      "departure": "Kolkata (CCU)",
+      "season": "Umrah 2026-27",
+      "badge": "Super Deluxe",
+      "seatsLeft": 10,
+      "image": "umrah2",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 190000,
+      "priceOld": 205000,
+      "meals": "Breakfast & dinner",
+      "hotelMakkah": {
+        "name": "Clock Tower",
+        "stars": 5,
+        "distance": "Facing the Haram"
+      },
+      "hotelMadinah": {
+        "name": "Haya Plaza",
+        "stars": 3,
+        "distance": "Short walk to Haram"
+      },
+      "sharing": [
+        {
+          "type": "Quad sharing",
+          "price": 190000
+        },
+        {
+          "type": "Triple sharing",
+          "price": 206000
+        },
+        {
+          "type": "Double sharing",
+          "price": 235000
+        }
+      ],
+      "highlights": [
+        "5-star Clock Tower stay in Makkah",
+        "Haya Plaza accommodation in Madinah",
+        "Guided Umrah and full Ziyarat",
+        "Group leader from our Kolkata office"
+      ]
+    },
+    {
+      "id": "umg1",
+      "slug": "15-days-deluxe-umrah-gujarat",
+      "type": "umrah",
+      "city": "gujarat",
+      "title": "15 Days Budget Umrah Package",
+      "days": 15,
+      "departure": "Mumbai / Gujarat",
+      "season": "Umrah 2026-27",
+      "badge": "Budget Friendly",
+      "seatsLeft": 20,
+      "image": "umrah3",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 98000,
+      "priceOld": 108000,
+      "meals": "Breakfast & dinner",
+      "hotelMakkah": {
+        "name": "Tara Ajyad",
+        "stars": 3,
+        "distance": "Short walk / shuttle to Haram"
+      },
+      "hotelMadinah": {
+        "name": "Haya Salam Silver",
+        "stars": 3,
+        "distance": "Short walk to Haram"
+      },
+      "sharing": [
+        {
+          "type": "Quad sharing",
+          "price": 98000
+        },
+        {
+          "type": "Triple sharing",
+          "price": 106000
+        },
+        {
+          "type": "Double sharing",
+          "price": 120000
+        }
+      ],
+      "highlights": [
+        "15 days complete Umrah itinerary",
+        "Tara Ajyad (Makkah) & Haya Salam Silver (Madinah)",
+        "Guided Umrah and full Ziyarat",
+        "Visa, insurance and Zamzam included"
       ]
     },
     {
@@ -1334,46 +1334,46 @@
       "slug": "20-days-extended-deluxe-umrah-gujarat",
       "type": "umrah",
       "city": "gujarat",
-      "title": "20 Days Extended Deluxe Package",
-      "days": 20,
-      "departure": "Ahmedabad (AMD)",
+      "title": "15 Days Deluxe Umrah Package",
+      "days": 15,
+      "departure": "Mumbai / Gujarat",
       "season": "Umrah 2026-27",
-      "badge": "Long Stay",
-      "seatsLeft": 11,
-      "image": "umrah2",
-      "itinerary": "umrah-extended",
-      "priceFrom": 152000,
-      "priceOld": 168000,
+      "badge": "Most Popular",
+      "seatsLeft": 15,
+      "image": "umrah1",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 125000,
+      "priceOld": 138000,
       "meals": "Breakfast & dinner",
       "hotelMakkah": {
-        "name": "Hilton Suites Makkah",
-        "stars": 5,
-        "distance": "25Clock Tower Complex"
+        "name": "Azka Al Safa",
+        "stars": 4,
+        "distance": "Short walk to Haram"
       },
       "hotelMadinah": {
-        "name": "Frontel Al Harithia",
-        "stars": 5,
-        "distance": "20Clock Tower Complex"
+        "name": "Haya Plaza",
+        "stars": 3,
+        "distance": "Short walk to Haram"
       },
       "sharing": [
         {
           "type": "Quad sharing",
-          "price": 152000
+          "price": 125000
         },
         {
           "type": "Triple sharing",
-          "price": 166000
+          "price": 138000
         },
         {
           "type": "Double sharing",
-          "price": 192000
+          "price": 158000
         }
       ],
       "highlights": [
-        "8 nights Makkah and 8 nights Madinah",
-        "Second Umrah from Masjid Ayesha",
-        "Gujarati meal arrangements",
-        "Ideal for families and senior pilgrims"
+        "Azka Al Safa (Makkah) & Haya Plaza (Madinah)",
+        "Guided Umrah and full Ziyarat",
+        "Visa, insurance and Zamzam included",
+        "Departures from Mumbai & Gujarat"
       ]
     },
     {
@@ -1381,46 +1381,46 @@
       "slug": "10-days-express-umrah-gujarat",
       "type": "umrah",
       "city": "gujarat",
-      "title": "10 Days Express Umrah Package",
-      "days": 10,
-      "departure": "Ahmedabad (AMD)",
+      "title": "15 Days Super Deluxe Umrah Package",
+      "days": 15,
+      "departure": "Mumbai / Gujarat",
       "season": "Umrah 2026-27",
-      "badge": "Quick Trip",
-      "seatsLeft": 24,
-      "image": "umrah3",
-      "itinerary": "umrah-express",
-      "priceFrom": 86000,
-      "priceOld": 95000,
+      "badge": "Super Deluxe",
+      "seatsLeft": 12,
+      "image": "umrah2",
+      "itinerary": "umrah-deluxe",
+      "priceFrom": 170000,
+      "priceOld": 185000,
       "meals": "Breakfast & dinner",
       "hotelMakkah": {
-        "name": "Al Kiswah Towers",
-        "stars": 3,
-        "distance": "1.2 km, shuttle service"
+        "name": "Clock Tower",
+        "stars": 5,
+        "distance": "Facing the Haram"
       },
       "hotelMadinah": {
-        "name": "Rawdat Al Aqeeq",
+        "name": "Haya Plaza",
         "stars": 3,
-        "distance": "50Clock Tower Complex"
+        "distance": "Short walk to Haram"
       },
       "sharing": [
         {
           "type": "Quad sharing",
-          "price": 86000
+          "price": 170000
         },
         {
           "type": "Triple sharing",
-          "price": 93000
+          "price": 186000
         },
         {
           "type": "Double sharing",
-          "price": 108000
+          "price": 212000
         }
       ],
       "highlights": [
-        "Short leave-friendly itinerary",
-        "Umrah on the day of arrival",
-        "Shuttle service to the Haram",
-        "Visa and insurance included"
+        "5-star Clock Tower stay in Makkah",
+        "Haya Plaza accommodation in Madinah",
+        "Guided Umrah and full Ziyarat",
+        "Visa, insurance and Zamzam included"
       ]
     }
   ],

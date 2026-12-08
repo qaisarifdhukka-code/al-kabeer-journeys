@@ -4,7 +4,7 @@ import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { PackageCard } from "@/components/PackageCard";
 import { CityTabs } from "@/components/CityTabs";
 import { getPackages } from "@/data/packages";
-import { getBranch, CITY_LABELS, type CityKey } from "@/data/site";
+import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 
@@ -33,15 +33,15 @@ export const Route = createFileRoute("/ziyarat/")({
 function ZiyaratIndex() {
   const [city, setCity] = React.useState<CityKey>("mumbai");
   
-  const branch = getBranch(city);
+  const branchLabel = getPackageBranchLabel(city);
   const packages = getPackages("ziyarat", city);
-  const label = CITY_LABELS[city];
+  const label = getPackageCityLabel(city);
 
   return (
     <>
       <PageBanner
         title={`Ziyarat Packages`}
-        subtitle={`Departures arranged by our ${branch.label}.`}
+        subtitle={`Departures arranged by our ${branchLabel}.`}
         image={IMG.hero}
         crumb={`Ziyarat`}
       />

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "AL-KABEER Tours & Travels has guided pilgrims for Hajj and Umrah since 1994, with offices in Mumbai, Kolkata and Ahmedabad and a team that travels with every group.",
+          "AL-KABEER Tours & Travels has guided pilgrims for Hajj and Umrah since 1994, with offices in Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata and a team that travels with every group.",
       },
       { property: "og:title", content: "About AL-KABEER Tours & Travels" },
       {
@@ -30,7 +30,7 @@ function AboutPage() {
     <>
       <PageBanner
         title="About AL-KABEER"
-        subtitle="For quality touring since 1994 — serving pilgrims from Mumbai, Kolkata and Gujarat."
+        subtitle="For quality touring since 1994 — serving pilgrims from Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata."
         image={IMG.madinah}
         crumb="About Us"
       />
@@ -42,7 +42,7 @@ function AboutPage() {
               align="left"
               eyebrow="Our story"
               title="Three decades of accompanying pilgrims"
-              intro="AL-KABEER Tours & Travels began in 1994 with a single office in Mumbai and a simple promise: treat every pilgrim like family. Today our teams in Mumbai, Kolkata and Ahmedabad arrange Hajj and Umrah for hundreds of pilgrims each season."
+              intro="AL-KABEER Tours & Travels began in 1994 with a single office in Mumbai and a simple promise: treat every pilgrim like family. Today our teams in Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata arrange Hajj and Umrah for hundreds of pilgrims each season."
             />
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               We handle visas, airfare, hotels, ground transport, Ziyarat and meals, and we send an
@@ -65,8 +65,27 @@ function AboutPage() {
 
       <Section tone="surface">
         <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-2xl bg-card p-7 shadow-card card-lift text-center">
+            {/* Icon circle background */}
+            <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10">
+              <Target className="size-7 text-primary" aria-hidden="true" />
+            </div>
+            <h2 className="font-heading text-lg font-bold text-foreground">Our Mission</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              To make every Hajj and Umrah journey a spiritually enriching, comfortable and memorable
+              experience, with exceptional service, sincere care and affordable packages.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              We are committed to serving the Guests of Allah with dedication, dignity and trust.
+            </p>
+            <p className="mt-3 text-sm font-semibold text-foreground">
+              Serving the Guests of Allah is Our Honour.
+            </p>
+            <p className="mt-2 font-serif text-lg font-bold text-primary" dir="rtl" lang="ar">
+              خدمتكم شرف لنا
+            </p>
+          </div>
           {[
-            { icon: Target, title: "Our mission", text: "To make the journey of Hajj and Umrah simple, dignified and affordable for every pilgrim who trusts us." },
             { icon: Eye, title: "Our vision", text: "To be the most reliable Hajj and Umrah operator in western and eastern India, known for service rather than promises." },
             { icon: BadgeCheck, title: "Our values", text: "Honest pricing, respect for elders and families, punctual arrangements and accountability at every step." },
           ].map((item) => (
@@ -86,19 +105,29 @@ function AboutPage() {
         <SectionHeading
           eyebrow="Our offices"
           title="Three branches, one standard of service"
-          intro="Each branch handles its own departures, documentation and pilgrim support."
+          intro="Serving pilgrims across Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {BRANCHES.map((b) => (
-            <div key={b.key} className="rounded-2xl bg-card p-6 shadow-card card-lift">
-              <h3 className="font-heading text-base font-bold text-primary">{b.label}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {b.addressLines.join(", ")}
-              </p>
-              <p className="mt-3 text-sm text-foreground">{b.phones.join(" · ")}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{b.hours}</p>
-            </div>
-          ))}
+          {["mumbai", "gujarat", "kolkata"].map((key) => {
+            const b = BRANCHES.find((branch) => branch.key === key)!;
+            const regionTitle =
+              b.key === "mumbai"
+                ? "Maharashtra (Mumbai)"
+                : b.key === "gujarat"
+                  ? "Gujarat (Ankleshwar, Bharuch)"
+                  : "Kolkata";
+            return (
+              <div key={b.key} className="rounded-2xl bg-card p-6 shadow-card card-lift">
+                <h3 className="font-heading text-base font-bold text-primary">{regionTitle}</h3>
+                <p className="mt-0.5 text-xs font-medium text-gold">{b.label}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {b.addressLines.join(", ")}
+                </p>
+                <p className="mt-3 text-sm text-foreground">{b.phones.join(" · ")}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{b.hours}</p>
+              </div>
+            );
+          })}
         </div>
       </Section>
     </>
