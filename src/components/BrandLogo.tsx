@@ -27,9 +27,8 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
       />
       <div className="flex flex-col items-start justify-center text-left text-primary">
         <span
-          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${
-            isFooter ? "text-[18px]" : "text-[18px] xl:text-[21px]"
-          }`}
+          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[18px] xl:text-[21px]"
+            }`}
         >
           AL-KABEER
         </span>
