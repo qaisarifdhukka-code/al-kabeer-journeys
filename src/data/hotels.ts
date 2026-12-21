@@ -36,7 +36,7 @@ export const HAJJ_2027_HOTELS: Hotel[] = [
     description:
       "Well-appointed 5-star hotel on Ajyad Street offering comfortable rooms and convenient walking access to the Haram.",
     images: [
-      "/images/makkah-makarim-ajyad/MAKARIM%20AJYAD%201.jpg.jpeg",
+      "/images/makkah-makarim-ajyad/makarim-ajyad-1.jpg.jpeg",
       "/images/makkah-makarim-ajyad/RECEPTION.jpg.jpeg",
       "/images/makkah-makarim-ajyad/331353685.jpg.jpeg",
       "/images/makkah-makarim-ajyad/331354403.jpg.jpeg",
@@ -71,7 +71,7 @@ export const HAJJ_2027_HOTELS: Hotel[] = [
     description:
       "Prime hotel in Madinah's central area, just steps away from Masjid an-Nabawi with spacious rooms and dining.",
     images: [
-      "/images/madinah-dallah-taiba/DALLAAH%20TAIBA.webp",
+      "/images/madinah-dallah-taiba/dallaah-taiba.webp",
       "/images/madinah-dallah-taiba/118309669.jpg.jpeg",
       "/images/madinah-dallah-taiba/118309729.jpg.jpeg",
       "/images/madinah-dallah-taiba/318194380.jpg.jpeg",
