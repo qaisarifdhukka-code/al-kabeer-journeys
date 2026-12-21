@@ -35,6 +35,7 @@ const NAV = [
     ]
   },
   { to: "/services", label: "Services" },
+  { to: "/hajj-2027-hotels", label: "Hajj 2027 Hotels" },
   { to: "/gallery", label: "Gallery" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
@@ -105,14 +106,14 @@ export function SiteHeader() {
         {/* ── ROW 2: NAVIGATION (Green Background) ── */}
         <div className="hidden lg:block bg-primary border-t border-white/10 relative z-40 shadow-[0_4px_20px_rgba(0,0,0,0.1)]">
           <div className="mx-auto max-w-7xl px-4">
-            <nav className="flex items-center justify-center gap-8 xl:gap-12">
+            <nav className="flex items-center justify-between gap-4">
               {NAV.map((item) => (
                 <div key={item.to} className="relative group">
                   <Link
                     to={item.to}
                     activeProps={{ className: "text-gold border-gold" }}
                     inactiveProps={{ className: "text-primary-foreground/90 border-transparent hover:text-white hover:border-white/50" }}
-                    className="whitespace-nowrap block text-xs xl:text-[13px] font-bold uppercase tracking-[0.15em] py-4 border-b-2 border-t-2 border-t-transparent transition-all flex items-center gap-1"
+                    className="whitespace-nowrap block text-[11px] xl:text-xs font-bold uppercase tracking-[0.08em] xl:tracking-[0.12em] py-4 border-b-2 border-t-2 border-t-transparent transition-all flex items-center gap-1"
                   >
                     {item.label}
                     {item.submenu && <span className="text-[9px] opacity-70">▼</span>}

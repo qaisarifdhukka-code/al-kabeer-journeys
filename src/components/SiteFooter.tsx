@@ -50,6 +50,7 @@ export function SiteFooter() {
             {[
               { to: "/about", label: "About Us" },
               { to: "/hajj", label: "Hajj Packages" },
+              { to: "/hajj-2027-hotels", label: "Hajj 2027 Hotels" },
               { to: "/umrah", label: "Umrah Packages" },
               { to: "/ziyarat", label: "Ziyarat Packages" },
               { to: "/dubai-package", label: "Dubai Package" },
