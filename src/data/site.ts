@@ -22,7 +22,7 @@ export const SITE = {
   email: "alkabeertours0786@gmail.com",
   whatsapp: "919769816712",
   primaryPhone: "+91 97698 16712",
-  secondaryPhone: "+91 959435786",
+  secondaryPhone: "+91 95943 05786",
   social: {
     facebook: "https://facebook.com",
     instagram: "https://instagram.com",
@@ -40,7 +40,7 @@ export const BRANCHES: Branch[] = [
       "Saki Vihar Road, Near Nitie Powai",
       "Mumbai, Maharashtra 400097",
     ],
-    phones: ["+91 97698 16712", "+91 959435786"],
+    phones: ["+91 97698 16712", "+91 95943 05786"],
     whatsapp: "919769816712",
     email: "alkabeertours0786@gmail.com",
     hours: "Mon – Sat, 10:00 AM – 8:00 PM",
