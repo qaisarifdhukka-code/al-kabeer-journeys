@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Camera, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Building2, Camera, MapPin } from "lucide-react";
 import { HAJJ_2027_HOTELS, type Hotel, type HotelCity } from "@/data/hotels";
 import { SITE, whatsappLink } from "@/data/site";
 import { canonicalUrl } from "@/lib/seo";
@@ -24,72 +24,84 @@ type FilterTab = "all" | HotelCity;
 
 function HotelCard({ hotel }: { hotel: Hotel }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const currentImage = hotel.images[activeIndex] ?? hotel.images[0] ?? "";
+  const mainImage = hotel.images[activeIndex] ?? hotel.images[0] ?? "";
+  const secondImage = hotel.images[(activeIndex + 1) % hotel.images.length] ?? mainImage;
+  const thirdImage = hotel.images[(activeIndex + 2) % hotel.images.length] ?? mainImage;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
-      {/* Main Photo Viewer */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-        <img
-          src={currentImage}
-          alt={`${hotel.name} — photo ${activeIndex + 1}`}
-          className="h-full w-full object-cover transition-transform duration-300"
-          loading="lazy"
-        />
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-primary/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow">
-          <MapPin className="size-3.5 text-gold" aria-hidden="true" />
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+      {/* 3-Photo Collage */}
+      <div className="relative grid h-64 grid-cols-2 grid-rows-2 gap-1.5 p-2 bg-muted/30">
+        <button
+          type="button"
+          onClick={() => setActiveIndex((prev) => (prev + 1) % hotel.images.length)}
+          title="Click to view next photo"
+          className="relative col-span-1 row-span-2 overflow-hidden rounded-xl"
+        >
+          <img
+            src={mainImage}
+            alt={`${hotel.name} — main view`}
+            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+          />
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveIndex((activeIndex + 1) % hotel.images.length)}
+          className="relative overflow-hidden rounded-xl"
+        >
+          <img
+            src={secondImage}
+            alt={`${hotel.name} — view 2`}
+            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+          />
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveIndex((activeIndex + 2) % hotel.images.length)}
+          className="relative overflow-hidden rounded-xl"
+        >
+          <img
+            src={thirdImage}
+            alt={`${hotel.name} — view 3`}
+            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            loading="lazy"
+          />
+          {hotel.images.length > 3 && (
+            <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <Camera className="size-3" aria-hidden="true" />
+              {hotel.images.length}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* Hotel Details & Enquire CTA */}
+      <div className="flex flex-1 flex-col p-5">
+        <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.15em] text-gold">
+          <MapPin className="size-3.5" aria-hidden="true" />
           {hotel.cityLabel}
-        </div>
-        <div className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white">
-          <Camera className="size-3.5" aria-hidden="true" />
-          {activeIndex + 1} / {hotel.images.length}
-        </div>
-      </div>
-
-      {/* Clickable Thumbnail Gallery */}
-      <div className="flex gap-2 overflow-x-auto border-b border-border bg-muted/40 p-3">
-        {hotel.images.map((img, idx) => (
-          <button
-            key={img}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            aria-label={`View ${hotel.name} photo ${idx + 1}`}
-            className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
-              idx === activeIndex
-                ? "border-gold ring-2 ring-gold/40"
-                : "border-transparent opacity-70 hover:opacity-100"
-            }`}
-          >
-            <img
-              src={img}
-              alt={`${hotel.name} thumbnail ${idx + 1}`}
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </button>
-        ))}
-      </div>
-
-      {/* Hotel Details & WhatsApp CTA */}
-      <div className="p-6">
-        <h2 className="font-heading text-xl font-bold text-foreground">{hotel.name}</h2>
-        <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-primary">
-          <Building2 className="size-4 shrink-0 text-gold" aria-hidden="true" />
+        </p>
+        <h2 className="mt-1.5 font-heading text-lg font-bold text-foreground line-clamp-2">
+          {hotel.name}
+        </h2>
+        <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <Building2 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
           {hotel.distance}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{hotel.description}</p>
 
-        <div className="mt-5">
+        <div className="mt-auto pt-4">
           <a
             href={whatsappLink(
               `Assalamu alaikum, I would like to enquire about ${hotel.name} (${hotel.cityLabel}) for Hajj 2027.`
             )}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full border border-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
           >
-            <MessageCircle className="size-4 text-gold" aria-hidden="true" />
-            Enquire Now
+            Enquire
+            <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -146,7 +158,7 @@ function Hajj2027HotelsPage() {
       </div>
 
       {/* Hotels Grid */}
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredHotels.map((hotel) => (
           <HotelCard key={hotel.id} hotel={hotel} />
         ))}

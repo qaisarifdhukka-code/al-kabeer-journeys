@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/carousel";
 import { FadeIn } from "@/components/FadeIn";
 import { HeroSlider } from "@/components/HeroSlider";
+import { SocialMediaSection } from "@/components/SocialMediaSection";
 import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/")(({
@@ -140,91 +141,146 @@ function HomePage() {
         </div>
       </Section>
 
-      {/* ── Hajj packages ── */}
+      {/* ── Sacred Journeys Category Showcase ── */}
       <Section tone="surface">
         <SectionHeading
-          eyebrow="Hajj 2027"
-          title="Hajj packages from your city"
-          intro="Shifting and non-shifting Hajj categories with departures from Mumbai, Kolkata and Ahmedabad. Rates shown are per person on the lowest sharing category."
+          eyebrow="Our Packages"
+          title="Sacred Journeys with Care"
+          intro="Choose your pilgrimage category to explore departures from Mumbai, Gujarat, and Kolkata."
         />
-        <div className="mt-9">
-          <CityTabs active={hajjFilter} onChange={setHajjFilter} />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              arabic: "حج",
+              title: "Hajj",
+              description:
+                "Hajj group arrangements with accommodation and services in Makkah, Madinah, Mina and Arafat as per the selected package.",
+              cta: "Explore Hajj",
+              to: "/hajj" as const,
+              image: IMG.hajj2,
+            },
+            {
+              arabic: "عمرة",
+              title: "Umrah",
+              description:
+                "Umrah packages with accommodation and travel arrangements. Contact the team for current dates and package options.",
+              cta: "Explore Umrah",
+              to: "/umrah" as const,
+              image: IMG.umrah1,
+            },
+            {
+              arabic: "رمضان عمرة",
+              title: "Ramadan Umrah",
+              description:
+                "Ramadan Umrah land packages with 10-day, two-week, three-week and full-month itineraries.",
+              cta: "Explore Ramadan Umrah",
+              to: "/umrah" as const,
+              image: IMG.hero,
+            },
+            {
+              arabic: "زيارة",
+              title: "Ziyarat",
+              description:
+                "Ziyarat travel arrangements for pilgrims. Ask the team for available destinations, dates and group options.",
+              cta: "Explore Ziyarat",
+              to: "/ziyarat" as const,
+              image: IMG.madinah,
+            },
+          ].map((item) => (
+            <article
+              key={item.title}
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-300 hover:-translate-y-1"
+            >
+              <div className="h-44 w-full overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-lg font-bold text-gold" dir="rtl">
+                  {item.arabic}
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-bold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+                <div className="mt-5">
+                  <Link
+                    to={item.to}
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
+                  >
+                    {item.cta} <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-        
-        {/* Category Tabs */}
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          {availableHajjCategories.map((cat) => (
+      </Section>
+
+      {/* ── All Packages Carousel ── */}
+      <Section>
+        <SectionHeading
+          eyebrow="All Packages"
+          title="Hajj, Umrah & Ziyarat packages for every budget"
+          intro="Explore all our Hajj, Umrah, and Ziyarat itineraries from Mumbai, Gujarat, and Kolkata with five-star and economy hotel options."
+        />
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          {[
+            { key: "all" as const, label: "All Cities" },
+            { key: "mumbai" as const, label: "Mumbai / Gujarat" },
+            { key: "kolkata" as const, label: "Kolkata" },
+          ].map((tab) => (
             <button
-              key={cat}
-              onClick={() => setHajjCategory(cat as any)}
-              className={`rounded-full px-6 py-2 text-sm font-bold transition-all ${
-                currentHajjCategory === cat
-                  ? "bg-gold text-foreground shadow-md"
-                  : "bg-background shadow-sm text-muted-foreground hover:bg-gold/10 hover:text-foreground"
+              key={tab.key}
+              type="button"
+              onClick={() => setUmrahFilter(tab.key as CityKey)}
+              className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
+                (umrahFilter as string) === tab.key
+                  ? "border-2 border-gold bg-white text-foreground shadow-sm"
+                  : "border border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
-              {cat} Package
+              {tab.label}
             </button>
           ))}
         </div>
 
-        <FadeIn key={`${hajjFilter}-${currentHajjCategory}`}>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {hajj.length > 0 ? (
-              hajj.map((p) => (
-                <PackageCard key={p.id} pkg={p} />
-              ))
-            ) : (
-              <div className="col-span-full text-center py-10 text-muted-foreground">
-                Packages for this category will be updated soon.
-              </div>
-            )}
-          </div>
-        </FadeIn>
-        
-        <div className="mt-10 text-center">
-          <Link
-            to="/hajj"
-            className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-          >
-            View all Hajj packages <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </Section>
-
-      {/* ── Umrah packages ── */}
-      <Section>
-        <SectionHeading
-          eyebrow="Umrah 2026 – 27"
-          title="Umrah packages for every budget"
-          intro="Express, deluxe and extended Umrah itineraries with five-star and economy hotel options, guided Ziyarat and full visa assistance."
-        />
-        <div className="mt-9">
-          <CityTabs active={umrahFilter} onChange={setUmrahFilter} />
-        </div>
-        
         <FadeIn key={umrahFilter}>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {umrah.length > 0 ? (
-              umrah.map((p) => (
-                <PackageCard key={p.id} pkg={p} />
-              ))
-            ) : (
-              <div className="col-span-full text-center py-10 text-muted-foreground">
-                Packages for this city will be updated soon.
-              </div>
-            )}
+          <div className="mt-10 px-4 sm:px-10 relative">
+            {(() => {
+              const cities: CityKey[] =
+                (umrahFilter as string) === "all" ? ["mumbai", "kolkata"] : [umrahFilter];
+              const allPackages = cities.flatMap((c) => [
+                ...getPackages("hajj", c),
+                ...getPackages("umrah", c),
+                ...getPackages("ziyarat", c),
+              ]);
+              return allPackages.length > 0 ? (
+                <Carousel opts={{ align: "start", loop: true }} className="w-full">
+                  <CarouselContent className="-ml-4">
+                    {allPackages.map((p) => (
+                      <CarouselItem key={p.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                        <PackageCard pkg={p} />
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="-left-2 sm:-left-8" />
+                  <CarouselNext className="-right-2 sm:-right-8" />
+                </Carousel>
+              ) : (
+                <div className="text-center py-10 text-muted-foreground">
+                  Packages for this city will be updated soon.
+                </div>
+              );
+            })()}
           </div>
         </FadeIn>
-
-        <div className="mt-10 text-center">
-          <Link
-            to="/umrah"
-            className="inline-flex items-center gap-2 rounded-full border border-primary px-6 py-3 text-xs font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-          >
-            View all Umrah packages <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
       </Section>
 
       {/* ── Why us — icon circle backgrounds ── */}
@@ -299,7 +355,7 @@ function HomePage() {
           intro="Photographs shared by pilgrims who travelled with AL-KABEER groups."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {GALLERY_IMAGES.slice(0, 8).map((img) => (
+          {GALLERY_IMAGES.slice(13, 21).map((img) => (
             <img
               key={img.src}
               src={img.src}
@@ -355,6 +411,9 @@ function HomePage() {
           ))}
         </div>
       </Section>
+
+      {/* ── Social Media (Instagram & YouTube) ── */}
+      <SocialMediaSection />
 
       {/* ── CTA band — gradient instead of flat green ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary-hover py-14">

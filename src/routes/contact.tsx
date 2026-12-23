@@ -66,13 +66,21 @@ const TOURS = [
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", tour: "", message: "" });
+  const [form, setForm] = useState({
+    branch: "mumbai" as (typeof BRANCHES)[number]["key"],
+    name: "",
+    email: "",
+    phone: "",
+    tour: "",
+    message: "",
+  });
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Build WhatsApp message from form
-    const text = `*Request Call Back*\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nTour: ${form.tour || "Not specified"}\nMessage: ${form.message}`;
-    window.open(whatsappLink(text), "_blank");
+    const selectedBranch = BRANCHES.find((b) => b.key === form.branch) ?? BRANCHES[0]!;
+    // Build WhatsApp message from form and route to the selected branch
+    const text = `*Request Call Back*\nBranch: ${selectedBranch.label}\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nTour: ${form.tour || "Not specified"}\nMessage: ${form.message}`;
+    window.open(whatsappLink(text, selectedBranch.whatsapp), "_blank");
     setSubmitted(true);
   }
 
@@ -197,6 +205,28 @@ function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                    <div>
+                      <label htmlFor="cb-branch" className="block text-xs font-semibold text-foreground mb-1">
+                        Select Branch / City <span className="text-destructive">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="cb-branch"
+                          required
+                          value={form.branch}
+                          onChange={(e) =>
+                            setForm({ ...form, branch: e.target.value as (typeof BRANCHES)[number]["key"] })
+                          }
+                          className="w-full appearance-none rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        >
+                          {BRANCHES.map((b) => (
+                            <option key={b.key} value={b.key}>
+                              {b.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
                     <div>
                       <label htmlFor="cb-name" className="block text-xs font-semibold text-foreground mb-1">
                         Name

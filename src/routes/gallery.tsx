@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Images, Video } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
-import { GALLERY_IMAGES, IMG } from "@/data/images";
+import { GALLERY_IMAGES, GALLERY_VIDEOS, IMG } from "@/data/images";
 import {
   Carousel,
   CarouselContent,
@@ -35,6 +37,8 @@ export const Route = createFileRoute("/gallery")({
 });
 
 function GalleryPage() {
+  const [activeTab, setActiveTab] = useState<"photos" | "videos">("photos");
+
   return (
     <>
       <PageBanner
@@ -43,52 +47,113 @@ function GalleryPage() {
         image={IMG.umrah1}
         crumb="Gallery"
       />
-      <Section>
-        <SectionHeading eyebrow="Featured" title="Highlights from our tours" />
-        <FadeIn>
-          <div className="mt-10 px-4 sm:px-10 relative">
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              className="w-full"
-            >
-              <CarouselContent className="-ml-4 sm:-ml-6">
-                {GALLERY_IMAGES.slice(0, 5).map((img) => (
-                  <CarouselItem key={`featured-${img.src}`} className="pl-4 sm:pl-6 md:basis-1/2">
-                    <div className="h-64 sm:h-80 w-full overflow-hidden rounded-2xl shadow-card">
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="hidden sm:flex -left-4 sm:-left-8" />
-              <CarouselNext className="hidden sm:flex -right-4 sm:-right-8" />
-            </Carousel>
-          </div>
-        </FadeIn>
-      </Section>
 
       <Section tone="surface">
         <SectionHeading eyebrow="Memories" title="Our pilgrims, our journeys" />
-        <FadeIn>
-          <div className="mt-10 columns-1 gap-4 sm:columns-2 md:columns-3 lg:columns-4 space-y-4">
-            {GALLERY_IMAGES.slice(5).map((img) => (
-              <img
-                key={img.src}
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                className="w-full break-inside-avoid rounded-xl object-cover shadow-card transition-transform duration-300 hover:scale-[1.02]"
-              />
-            ))}
-          </div>
-        </FadeIn>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("photos")}
+            className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-widest transition-all ${activeTab === "photos"
+              ? "bg-primary text-primary-foreground shadow-md"
+              : "border border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted"
+              }`}
+          >
+            <Images className="size-4" aria-hidden="true" />
+            Photos ({GALLERY_IMAGES.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("videos")}
+            className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-widest transition-all ${activeTab === "videos"
+              ? "bg-primary text-primary-foreground shadow-md"
+              : "border border-border bg-card text-foreground hover:border-primary/40 hover:bg-muted"
+              }`}
+          >
+            <Video className="size-4" aria-hidden="true" />
+            Videos ({GALLERY_VIDEOS.length})
+          </button>
+        </div>
+
+        {activeTab === "photos" ? (
+          <FadeIn>
+            {/* Mobile horizontal slider */}
+            <div className="mt-10 sm:hidden px-2 relative">
+              <Carousel opts={{ align: "start", loop: true }} className="w-full">
+                <CarouselContent>
+                  {GALLERY_IMAGES.map((img) => (
+                    <CarouselItem key={`mobile-${img.src}`} className="basis-full">
+                      <div className="h-80 w-full overflow-hidden rounded-2xl bg-muted/30 shadow-card">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-2" />
+                <CarouselNext className="right-2" />
+              </Carousel>
+            </div>
+
+            {/* Desktop masonry grid */}
+            <div className="mt-10 hidden sm:block columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+              {GALLERY_IMAGES.map((img) => (
+                <img
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="w-full break-inside-avoid rounded-xl object-cover shadow-card transition-transform duration-300 hover:scale-[1.02]"
+                />
+              ))}
+            </div>
+          </FadeIn>
+        ) : (
+          <FadeIn>
+            {/* Mobile horizontal slider */}
+            <div className="mt-10 sm:hidden px-2 relative">
+              <Carousel opts={{ align: "start", loop: true }} className="w-full">
+                <CarouselContent>
+                  {GALLERY_VIDEOS.map((vid) => (
+                    <CarouselItem key={`mobile-${vid.src}`} className="basis-full">
+                      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+                        <video
+                          src={vid.src}
+                          controls
+                          preload="metadata"
+                          className="aspect-video w-full bg-black object-cover"
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-2" />
+                <CarouselNext className="right-2" />
+              </Carousel>
+            </div>
+
+            {/* Desktop grid */}
+            <div className="mt-10 hidden sm:grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {GALLERY_VIDEOS.map((vid) => (
+                <div
+                  key={vid.src}
+                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-card"
+                >
+                  <video
+                    src={vid.src}
+                    controls
+                    preload="metadata"
+                    className="aspect-video w-full bg-black object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </FadeIn>
+        )}
       </Section>
     </>
   );

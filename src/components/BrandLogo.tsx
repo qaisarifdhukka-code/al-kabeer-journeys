@@ -22,12 +22,12 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
         className={
           isFooter
             ? "h-11 w-auto object-contain shrink-0"
-            : "h-10 xl:h-12 w-auto object-contain shrink-0"
+            : "h-12 sm:h-14 xl:h-16 w-auto object-contain shrink-0"
         }
       />
       <div className="flex flex-col items-start justify-center text-left text-primary">
         <span
-          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[18px] xl:text-[21px]"
+          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[22px] sm:text-[25px] xl:text-[28px]"
             }`}
         >
           AL-KABEER
@@ -35,13 +35,13 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
         <span
           className={`font-heading font-bold uppercase text-red-600 leading-tight mt-0.5 ${isFooter
             ? "text-[8.5px] tracking-[0.2em]"
-            : "text-[8.5px] xl:text-[10px] tracking-[0.22em]"
+            : "text-[10px] sm:text-[11px] xl:text-[12px] tracking-[0.22em]"
             }`}
         >
           Tours &amp; Travels
         </span>
         <span
-          className={`font-display italic font-medium mt-0.5 text-primary/90 ${isFooter ? "text-[8.5px]" : "text-[8.5px] xl:text-[10px]"
+          className={`font-display italic font-medium mt-0.5 text-primary/90 ${isFooter ? "text-[8.5px]" : "text-[10px] sm:text-[11px] xl:text-[12px]"
             }`}
         >
           For Quality Touring Since 1994

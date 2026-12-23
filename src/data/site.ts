@@ -25,8 +25,8 @@ export const SITE = {
   secondaryPhone: "+91 95943 05786",
   social: {
     facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    youtube: "https://youtube.com",
+    instagram: "https://www.instagram.com/alkabeertoursandtravels/",
+    youtube: "https://www.youtube.com/@alkabeertoursandtravels",
   },
 } as const;
 
@@ -38,13 +38,13 @@ export const BRANCHES: Branch[] = [
     addressLines: [
       "Chand Shah Wali Dargah Compound",
       "Saki Vihar Road, Near Nitie Powai",
-      "Mumbai, Maharashtra 400097",
+      "Mumbai, Maharashtra 400087",
     ],
     phones: ["+91 97698 16712", "+91 95943 05786"],
     whatsapp: "919769816712",
     email: "alkabeertours0786@gmail.com",
     hours: "Mon – Sat, 10:00 AM – 8:00 PM",
-    mapUrl: "https://maps.google.com/?q=Chand+Shah+Wali+Dargah+Saki+Vihar+Road+Powai+Mumbai+400097",
+    mapUrl: "https://maps.google.com/?q=Chand+Shah+Wali+Dargah+Saki+Vihar+Road+Powai+Mumbai+400087",
   },
   {
     key: "kolkata",

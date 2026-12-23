@@ -7,6 +7,13 @@ import { getPackages } from "@/data/packages";
 import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/umrah/")({
@@ -34,11 +41,15 @@ export const Route = createFileRoute("/umrah/")({
 });
 
 function UmrahIndex() {
-  const [city, setCity] = React.useState<CityKey>("mumbai");
-  
-  const branchLabel = getPackageBranchLabel(city);
-  const packages = getPackages("umrah", city);
-  const label = getPackageCityLabel(city);
+  const [city, setCity] = React.useState<"all" | CityKey>("all");
+
+  const branchLabel =
+    city === "all" ? "Mumbai, Gujarat & Kolkata branches" : getPackageBranchLabel(city);
+  const packages =
+    city === "all"
+      ? [...getPackages("umrah", "mumbai"), ...getPackages("umrah", "kolkata")]
+      : getPackages("umrah", city);
+  const label = city === "all" ? "All Cities" : getPackageCityLabel(city);
 
   return (
     <>
@@ -55,18 +66,46 @@ function UmrahIndex() {
           title={`Umrah packages for ${label} pilgrims`}
           intro={`Select your city below to view our packages. Rates are per person and include airfare, visa, hotels, transport and meals as specified.`}
         />
-        <div className="mt-9">
-          <CityTabs active={city} onChange={setCity} />
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          {[
+            { key: "all" as const, label: "All Cities" },
+            { key: "mumbai" as const, label: "Mumbai / Gujarat" },
+            { key: "kolkata" as const, label: "Kolkata" },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setCity(tab.key)}
+              className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
+                city === tab.key
+                  ? "border-2 border-gold bg-white text-foreground shadow-sm"
+                  : "border border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         <FadeIn key={city}>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 px-4 sm:px-10 relative">
             {packages.length > 0 ? (
-              packages.map((p) => (
-                <PackageCard key={p.id} pkg={p} />
-              ))
+              <Carousel opts={{ align: "start", loop: true }} className="w-full">
+                <CarouselContent className="-ml-4">
+                  {packages.map((p) => (
+                    <CarouselItem
+                      key={p.id}
+                      className="pl-4 md:basis-1/2 lg:basis-1/3"
+                    >
+                      <PackageCard pkg={p} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="-left-2 sm:-left-8" />
+                <CarouselNext className="-right-2 sm:-right-8" />
+              </Carousel>
             ) : (
-              <div className="col-span-full text-center py-10 text-muted-foreground">
+              <div className="text-center py-10 text-muted-foreground">
                 Packages for this city will be updated soon.
               </div>
             )}

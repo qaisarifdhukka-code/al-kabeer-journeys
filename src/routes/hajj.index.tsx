@@ -8,6 +8,13 @@ import { getPackageBranchLabel, getPackageCityLabel, type CityKey } from "@/data
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
 import { HajjGallerySection } from "@/components/HajjGallerySection";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/hajj/")({
@@ -35,17 +42,22 @@ export const Route = createFileRoute("/hajj/")({
 });
 
 function HajjIndex() {
-  const [city, setCity] = React.useState<CityKey>("mumbai");
-  
-  const branchLabel = getPackageBranchLabel(city);
-  const packages = getPackages("hajj", city);
-  const label = getPackageCityLabel(city);
+  const [city, setCity] = React.useState<"all" | CityKey>("all");
 
-  // Client wants Golden, Silver, Budget categories
-  const categories = ["Golden", "Silver", "Budget"] as const;
-  const [activeCategory, setActiveCategory] = React.useState<typeof categories[number]>("Golden");
+  const branchLabel =
+    city === "all" ? "Mumbai, Gujarat & Kolkata branches" : getPackageBranchLabel(city);
+  const packages =
+    city === "all"
+      ? [...getPackages("hajj", "mumbai"), ...getPackages("hajj", "kolkata")]
+      : getPackages("hajj", city);
+  const label = city === "all" ? "All Cities" : getPackageCityLabel(city);
 
-  const availableCategories = categories.filter(cat => packages.some(p => p.category === cat));
+  const categories = ["All", "Golden", "Silver", "Budget"] as const;
+  const [activeCategory, setActiveCategory] = React.useState<(typeof categories)[number]>("All");
+
+  const availableCategories = categories.filter(
+    (cat) => cat === "All" || packages.some((p) => p.category === cat)
+  );
 
   React.useEffect(() => {
     if (availableCategories.length > 0 && !availableCategories.includes(activeCategory)) {
@@ -53,9 +65,11 @@ function HajjIndex() {
     }
   }, [city, activeCategory, availableCategories]);
 
-  // Use the valid category to prevent flashing empty state before effect runs
-  const currentCategory = availableCategories.includes(activeCategory) ? activeCategory : availableCategories[0];
-  const filteredPackages = packages.filter(p => p.category === currentCategory);
+  const currentCategory = availableCategories.includes(activeCategory)
+    ? activeCategory
+    : availableCategories[0];
+  const filteredPackages =
+    currentCategory === "All" ? packages : packages.filter((p) => p.category === currentCategory);
 
   return (
     <>
@@ -73,12 +87,29 @@ function HajjIndex() {
           intro={`Select your city and category below to view our packages. Rates are per person and include airfare, visa, hotels, transport and meals as specified.`}
         />
         
-        <div className="mt-9">
-          <CityTabs active={city} onChange={setCity} />
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          {[
+            { key: "all" as const, label: "All Cities" },
+            { key: "mumbai" as const, label: "Mumbai / Gujarat" },
+            { key: "kolkata" as const, label: "Kolkata" },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setCity(tab.key)}
+              className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
+                city === tab.key
+                  ? "border-2 border-gold bg-white text-foreground shadow-sm"
+                  : "border border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         {/* Category Tabs */}
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
           {availableCategories.map((cat) => (
             <button
               key={cat}
@@ -89,19 +120,30 @@ function HajjIndex() {
                   : "bg-background shadow-sm text-muted-foreground hover:bg-gold/10 hover:text-foreground"
               }`}
             >
-              {cat} Package
+              {cat === "All" ? "All Packages" : `${cat} Package`}
             </button>
           ))}
         </div>
 
         <FadeIn key={`${city}-${currentCategory}`}>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 px-4 sm:px-10 relative">
             {filteredPackages.length > 0 ? (
-              filteredPackages.map((p) => (
-                <PackageCard key={p.id} pkg={p} />
-              ))
+              <Carousel opts={{ align: "start", loop: true }} className="w-full">
+                <CarouselContent className="-ml-4">
+                  {filteredPackages.map((p) => (
+                    <CarouselItem
+                      key={p.id}
+                      className="pl-4 md:basis-1/2 lg:basis-1/3 xl:basis-1/4"
+                    >
+                      <PackageCard pkg={p} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="-left-2 sm:-left-8" />
+                <CarouselNext className="-right-2 sm:-right-8" />
+              </Carousel>
             ) : (
-              <div className="col-span-full text-center py-10 text-muted-foreground">
+              <div className="text-center py-10 text-muted-foreground">
                 Packages for this category will be updated soon.
               </div>
             )}

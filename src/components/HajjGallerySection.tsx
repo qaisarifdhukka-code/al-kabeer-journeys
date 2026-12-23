@@ -13,7 +13,7 @@ export function HajjGallerySection() {
         intro="Photographs shared by pilgrims who travelled with AL-KABEER groups."
       />
       <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {GALLERY_IMAGES.slice(0, 8).map((img) => (
+        {GALLERY_IMAGES.slice(13, 21).map((img) => (
           <img
             key={img.src}
             src={img.src}

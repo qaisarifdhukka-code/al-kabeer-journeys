@@ -34,7 +34,7 @@ export function travelAgencyJsonLd() {
           streetAddress: "Chand Shah Wali Dargah Compound, Saki Vihar Road, Near Nitie Powai",
           addressLocality: "Mumbai",
           addressRegion: "Maharashtra",
-          postalCode: "400097",
+          postalCode: "400087",
           addressCountry: "IN",
         },
       },
