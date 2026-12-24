@@ -11,12 +11,12 @@ import { canonicalUrl } from "@/lib/seo";
 
 const UMRAH_CITY_SEO: Record<CityKey, { title: string; description: string }> = {
   mumbai: {
-    title: "Umrah Package from Mumbai 2026-27 | ₹98,000+ | AL-KABEER",
+    title: "Umrah Package from Mumbai 2026-27 | ₹98,000+ | AL KABEER",
     description:
       "Book 15-day Budget (₹98,000), Deluxe (₹1,25,000) & Super Deluxe (₹1,70,000) Umrah packages from Mumbai. Flights, Saudi visa, meals & Ziyarat. Powai office.",
   },
   kolkata: {
-    title: "Umrah Package from Kolkata 2026-27 | ₹1,10,000+ | AL-KABEER",
+    title: "Umrah Package from Kolkata 2026-27 | ₹1,10,000+ | AL KABEER",
     description:
       "Affordable 15-day Budget (₹1,10,000), Deluxe (₹1,35,000) & Super Deluxe (₹1,90,000) Umrah packages from Kolkata. Park Circus office with full guidance.",
   },

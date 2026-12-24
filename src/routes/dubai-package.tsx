@@ -8,13 +8,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/dubai-package")({
   head: () => ({
     meta: [
-      { title: "Dubai Tour Package from Mumbai, Kolkata & Gujarat | AL-KABEER" },
+      { title: "Dubai Tour Package from Mumbai, Kolkata & Gujarat | AL KABEER" },
       {
         name: "description",
         content:
           "Book Dubai holiday & Umrah-Dubai stopover packages from Mumbai, Kolkata & Gujarat. Flights, UAE visa, 3-5 star hotels, desert safari & city sightseeing.",
       },
-      { property: "og:title", content: "Dubai Tour Package from Mumbai, Kolkata & Gujarat | AL-KABEER" },
+      { property: "og:title", content: "Dubai Tour Package from Mumbai, Kolkata & Gujarat | AL KABEER" },
       {
         property: "og:description",
         content:
@@ -55,7 +55,7 @@ function DubaiPackagePage() {
               align="left"
               eyebrow="Dubai & Umrah Combo"
               title="Tailored Dubai Packages for Families & Pilgrims"
-              intro="Whether you are planning a family holiday in Dubai or adding a peaceful Dubai stopover to your Umrah journey, AL-KABEER arranges flights, UAE visas, hotels, and sightseeing under one roof."
+              intro="Whether you are planning a family holiday in Dubai or adding a peaceful Dubai stopover to your Umrah journey, AL KABEER arranges flights, UAE visas, hotels, and sightseeing under one roof."
             />
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {HIGHLIGHTS.map((item) => (

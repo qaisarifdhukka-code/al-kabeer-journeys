@@ -17,7 +17,7 @@ export function SocialMediaSection() {
             <div className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-gold bg-white p-2 shadow-sm">
               <img
                 src="/images/LOGO/original-logo.png"
-                alt="AL-KABEER Logo"
+                alt="AL KABEER Logo"
                 className="h-full w-full object-contain"
               />
             </div>

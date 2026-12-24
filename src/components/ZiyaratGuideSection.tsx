@@ -28,7 +28,7 @@ export function ZiyaratGuideSection({ city = "mumbai" }: { city?: CityKey }) {
       <SectionHeading
         eyebrow="Guided Ziyarat"
         title="Sacred Ziyarat Places Covered"
-        intro="Every AL-KABEER group travels in air-conditioned coaches with experienced scholars explaining the history and significance of each site."
+        intro="Every AL KABEER group travels in air-conditioned coaches with experienced scholars explaining the history and significance of each site."
       />
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">

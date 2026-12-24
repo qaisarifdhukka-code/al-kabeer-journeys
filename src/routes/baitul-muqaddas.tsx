@@ -8,13 +8,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/baitul-muqaddas")({
   head: () => ({
     meta: [
-      { title: "Baitul Muqaddas (Al-Aqsa) Tour Package from India | AL-KABEER" },
+      { title: "Baitul Muqaddas (Al-Aqsa) Tour Package from India | AL KABEER" },
       {
         name: "description",
         content:
           "Guided Baitul Muqaddas (Masjid Al-Aqsa) spiritual tours from Mumbai, Kolkata & Gujarat with flights, visa assistance, hotels & experienced group scholars.",
       },
-      { property: "og:title", content: "Baitul Muqaddas (Al-Aqsa) Tour Package from India | AL-KABEER" },
+      { property: "og:title", content: "Baitul Muqaddas (Al-Aqsa) Tour Package from India | AL KABEER" },
       {
         property: "og:description",
         content:
@@ -35,7 +35,7 @@ const INCLUSIONS = [
   "Comfortable hotel accommodation near Masjid Al-Aqsa",
   "Daily breakfast and dinner arrangements",
   "Guided Ziyarat of historic prophetic sites",
-  "Experienced AL-KABEER group leader & scholar",
+  "Experienced AL KABEER group leader & scholar",
 ];
 
 function BaitulMuqaddasPage() {
@@ -55,7 +55,7 @@ function BaitulMuqaddasPage() {
               align="left"
               eyebrow="Sacred Ziyarat"
               title="Journey to Masjid Al-Aqsa with Peace of Mind"
-              intro="AL-KABEER Tours & Travels organizes dignified Baitul Muqaddas group tours with complete visa guidance, comfortable hotels, meals, and knowledgeable scholars who accompany the group throughout."
+              intro="AL KABEER Tours & Travels organizes dignified Baitul Muqaddas group tours with complete visa guidance, comfortable hotels, meals, and knowledgeable scholars who accompany the group throughout."
             />
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {INCLUSIONS.map((item) => (
@@ -101,7 +101,7 @@ function BaitulMuqaddasPage() {
               {
                 icon: ShieldCheck,
                 title: "End-to-End Visa Support",
-                text: "Step-by-step documentation and group coordination from your nearest AL-KABEER branch.",
+                text: "Step-by-step documentation and group coordination from your nearest AL KABEER branch.",
               },
               {
                 icon: Landmark,

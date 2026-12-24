@@ -20,13 +20,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/hajj/")({
   head: () => ({
     meta: [
-      { title: "Hajj Packages 2027 from India | Private Hajj | AL-KABEER" },
+      { title: "Hajj Packages 2027 from India | Private Hajj | AL KABEER" },
       {
         name: "description",
         content:
           "Book Govt-approved Private Hajj 2027 packages from Mumbai, Kolkata & Gujarat. Golden, Silver & Budget options from ₹6,50,000 with flights, hotels & meals.",
       },
-      { property: "og:title", content: "Hajj Packages 2027 from India | Private Hajj | AL-KABEER" },
+      { property: "og:title", content: "Hajj Packages 2027 from India | Private Hajj | AL KABEER" },
       {
         property: "og:description",
         content:
@@ -52,7 +52,7 @@ function HajjIndex() {
       : getPackages("hajj", city);
   const label = city === "all" ? "All Cities" : getPackageCityLabel(city);
 
-  const categories = ["All", "Golden", "Silver", "Budget"] as const;
+  const categories = ["All", "VVIP", "Golden", "Silver", "Budget"] as const;
   const [activeCategory, setActiveCategory] = React.useState<(typeof categories)[number]>("All");
 
   const availableCategories = categories.filter(

@@ -5,7 +5,7 @@ interface BrandLogoProps {
   variant?: "header" | "footer";
 }
 
-/** Shared AL-KABEER logo lockup used identically in header and footer. */
+/** Shared AL KABEER logo lockup used identically in header and footer. */
 export function BrandLogo({ variant = "header" }: BrandLogoProps) {
   const isFooter = variant === "footer";
 
@@ -18,11 +18,11 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
     >
       <img
         src="/images/LOGO/original-logo.png"
-        alt="AL-KABEER Tours & Travels Logo"
+        alt="AL KABEER Tours & Travels Logo"
         className={
           isFooter
-            ? "h-11 w-auto object-contain shrink-0"
-            : "h-12 sm:h-14 xl:h-16 w-auto object-contain shrink-0"
+            ? "h-12 w-auto object-contain shrink-0"
+            : "h-16 sm:h-[72px] xl:h-20 w-auto object-contain shrink-0 scale-125 origin-center mr-1.5"
         }
       />
       <div className="flex flex-col items-start justify-center text-left text-primary">
@@ -30,7 +30,7 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
           className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[22px] sm:text-[25px] xl:text-[28px]"
             }`}
         >
-          AL-KABEER
+          AL KABEER
         </span>
         <span
           className={`font-heading font-bold uppercase text-red-600 leading-tight mt-0.5 ${isFooter

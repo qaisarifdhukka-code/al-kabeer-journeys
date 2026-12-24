@@ -19,18 +19,19 @@ import {
 import { FadeIn } from "@/components/FadeIn";
 import { HeroSlider } from "@/components/HeroSlider";
 import { SocialMediaSection } from "@/components/SocialMediaSection";
+import { IslamicCalendarSection } from "@/components/IslamicCalendarSection";
 import { canonicalUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/")(({
   head: () => ({
     meta: [
-      { title: "Hajj & Umrah Packages from India | AL-KABEER Tours Since 1994" },
+      { title: "Hajj & Umrah Packages from India | AL KABEER Tours Since 1994" },
       {
         name: "description",
         content:
           "Govt-approved Hajj 2027 & Umrah 2026-27 packages from Mumbai, Kolkata & Gujarat. Hotels near Haram, flights, meals & experienced guides since 1994.",
       },
-      { property: "og:title", content: "Hajj & Umrah Packages from India | AL-KABEER Tours Since 1994" },
+      { property: "og:title", content: "Hajj & Umrah Packages from India | AL KABEER Tours Since 1994" },
       {
         property: "og:description",
         content:
@@ -50,14 +51,14 @@ const DOCUMENTS = [
   "Six recent white-background photographs (35 x 45 mm)",
   "Copy of Aadhaar card and PAN card",
   "Vaccination certificate as per Saudi requirements",
-  "Filled and signed AL-KABEER booking form",
+  "Filled and signed AL KABEER booking form",
   "Advance payment receipt for seat confirmation",
 ];
 
 const WHY = [
   { icon: BadgeCheck, title: "Approved since 1994", text: "Three decades of arranging Hajj and Umrah for Indian pilgrims with a licensed, experienced team." },
   { icon: ShieldCheck, title: "Transparent pricing", text: "Package rates are published per sharing category. No hidden charges added later." },
-  { icon: HeartHandshake, title: "Group leaders with you", text: "Every group travels with an AL-KABEER leader who speaks your language." },
+  { icon: HeartHandshake, title: "Group leaders with you", text: "Every group travels with an AL KABEER leader who speaks your language." },
   { icon: Clock, title: "24x7 support in Saudi", text: "Our ground staff in Makkah and Madinah is reachable throughout your stay." },
 ];
 
@@ -112,7 +113,7 @@ function HomePage() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="Welcome to AL-KABEER"
+              eyebrow="Welcome to AL KABEER Tours & Travels"
               title="A trusted name in Hajj and Umrah since 1994"
               intro="What began as a small office in Mumbai now serves pilgrims across three states. We handle visas, flights, hotels, transport and Ziyarat so that your focus stays on worship, not logistics."
             />
@@ -157,7 +158,7 @@ function HomePage() {
                 "Hajj group arrangements with accommodation and services in Makkah, Madinah, Mina and Arafat as per the selected package.",
               cta: "Explore Hajj",
               to: "/hajj" as const,
-              image: IMG.hajj2,
+              image: "/images/categories/hajj.jpg",
             },
             {
               arabic: "عمرة",
@@ -166,7 +167,7 @@ function HomePage() {
                 "Umrah packages with accommodation and travel arrangements. Contact the team for current dates and package options.",
               cta: "Explore Umrah",
               to: "/umrah" as const,
-              image: IMG.umrah1,
+              image: "/images/categories/umrah.jpg",
             },
             {
               arabic: "رمضان عمرة",
@@ -184,7 +185,7 @@ function HomePage() {
                 "Ziyarat travel arrangements for pilgrims. Ask the team for available destinations, dates and group options.",
               cta: "Explore Ziyarat",
               to: "/ziyarat" as const,
-              image: IMG.madinah,
+              image: "/images/categories/ziyarat.jpg",
             },
           ].map((item) => (
             <article
@@ -200,7 +201,11 @@ function HomePage() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-lg font-bold text-gold" dir="rtl">
+                <p
+                  className="text-left text-2xl font-bold leading-snug text-gold"
+                  style={{ fontFamily: "'Amiri', serif" }}
+                  dir="rtl"
+                >
                   {item.arabic}
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-bold text-foreground">
@@ -223,69 +228,9 @@ function HomePage() {
         </div>
       </Section>
 
-      {/* ── All Packages Carousel ── */}
-      <Section>
-        <SectionHeading
-          eyebrow="All Packages"
-          title="Hajj, Umrah & Ziyarat packages for every budget"
-          intro="Explore all our Hajj, Umrah, and Ziyarat itineraries from Mumbai, Gujarat, and Kolkata with five-star and economy hotel options."
-        />
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          {[
-            { key: "all" as const, label: "All Cities" },
-            { key: "mumbai" as const, label: "Mumbai / Gujarat" },
-            { key: "kolkata" as const, label: "Kolkata" },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setUmrahFilter(tab.key as CityKey)}
-              className={`rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                (umrahFilter as string) === tab.key
-                  ? "border-2 border-gold bg-white text-foreground shadow-sm"
-                  : "border border-border bg-white text-muted-foreground hover:border-primary/40 hover:text-foreground"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <FadeIn key={umrahFilter}>
-          <div className="mt-10 px-4 sm:px-10 relative">
-            {(() => {
-              const cities: CityKey[] =
-                (umrahFilter as string) === "all" ? ["mumbai", "kolkata"] : [umrahFilter];
-              const allPackages = cities.flatMap((c) => [
-                ...getPackages("hajj", c),
-                ...getPackages("umrah", c),
-                ...getPackages("ziyarat", c),
-              ]);
-              return allPackages.length > 0 ? (
-                <Carousel opts={{ align: "start", loop: true }} className="w-full">
-                  <CarouselContent className="-ml-4">
-                    {allPackages.map((p) => (
-                      <CarouselItem key={p.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                        <PackageCard pkg={p} />
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="-left-2 sm:-left-8" />
-                  <CarouselNext className="-right-2 sm:-right-8" />
-                </Carousel>
-              ) : (
-                <div className="text-center py-10 text-muted-foreground">
-                  Packages for this city will be updated soon.
-                </div>
-              );
-            })()}
-          </div>
-        </FadeIn>
-      </Section>
-
       {/* ── Why us — icon circle backgrounds ── */}
       <Section tone="surface">
-        <SectionHeading eyebrow="Why AL-KABEER" title="Care that goes beyond the booking" />
+        <SectionHeading eyebrow="Why AL KABEER" title="Care that goes beyond the booking" />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((item) => (
             <div key={item.title} className="rounded-2xl bg-card p-6 shadow-card card-lift text-center">
@@ -322,7 +267,7 @@ function HomePage() {
           <div>
             <img
               src={IMG.banner}
-              alt="AL-KABEER pilgrims boarding a coach for Ziyarat"
+              alt="AL KABEER pilgrims boarding a coach for Ziyarat"
               loading="lazy"
               className="h-64 w-full rounded-2xl object-cover shadow-card sm:h-80"
             />
@@ -352,7 +297,7 @@ function HomePage() {
         <SectionHeading
           eyebrow="Memories"
           title="Moments from our journeys"
-          intro="Photographs shared by pilgrims who travelled with AL-KABEER groups."
+          intro="Photographs shared by pilgrims who travelled with AL KABEER groups."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {GALLERY_IMAGES.slice(13, 21).map((img) => (
@@ -414,6 +359,9 @@ function HomePage() {
 
       {/* ── Social Media (Instagram & YouTube) ── */}
       <SocialMediaSection />
+
+      {/* ── Islamic & English Calendar ── */}
+      <IslamicCalendarSection />
 
       {/* ── CTA band — gradient instead of flat green ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary-hover py-14">

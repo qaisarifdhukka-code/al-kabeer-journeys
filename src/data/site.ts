@@ -13,8 +13,8 @@ export type Branch = {
 };
 
 export const SITE = {
-  name: "AL-KABEER Tours & Travels",
-  shortName: "AL-KABEER",
+  name: "AL KABEER Tours & Travels",
+  shortName: "AL KABEER",
   url: "https://alkabeertours.com",
   tagline: "For Quality Touring Since 1994",
   description:

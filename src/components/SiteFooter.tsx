@@ -73,31 +73,45 @@ export function SiteFooter() {
           <h2 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-gold">
             Packages by City
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {[
-              { label: "Mumbai / Gujarat", city: "mumbai" as const },
-              { label: "Kolkata", city: "kolkata" as const },
-            ].map((item) => (
-              <li key={item.city} className="space-y-1">
-                <p className="font-semibold">{item.label}</p>
-                <div className="flex gap-3 text-xs opacity-85">
-                  <Link
-                    to="/hajj/$city"
-                    params={{ city: item.city }}
-                    className="hover:text-gold transition-colors"
-                  >
-                    Hajj
-                  </Link>
-                  <Link
-                    to="/umrah/$city"
-                    params={{ city: item.city }}
-                    className="hover:text-gold transition-colors"
-                  >
-                    Umrah
-                  </Link>
-                </div>
-              </li>
-            ))}
+          <ul className="mt-4 space-y-3 text-sm">
+            <li className="space-y-1">
+              <p className="font-semibold">Hajj</p>
+              <div className="flex gap-3 text-xs opacity-85">
+                <Link
+                  to="/hajj/$city"
+                  params={{ city: "mumbai" }}
+                  className="hover:text-gold transition-colors"
+                >
+                  Mumbai / Gujarat
+                </Link>
+                <Link
+                  to="/hajj/$city"
+                  params={{ city: "kolkata" }}
+                  className="hover:text-gold transition-colors"
+                >
+                  Kolkata
+                </Link>
+              </div>
+            </li>
+            <li className="space-y-1">
+              <p className="font-semibold">Umrah</p>
+              <div className="flex gap-3 text-xs opacity-85">
+                <Link
+                  to="/umrah/$city"
+                  params={{ city: "mumbai" }}
+                  className="hover:text-gold transition-colors"
+                >
+                  Mumbai / Gujarat
+                </Link>
+                <Link
+                  to="/umrah/$city"
+                  params={{ city: "kolkata" }}
+                  className="hover:text-gold transition-colors"
+                >
+                  Kolkata
+                </Link>
+              </div>
+            </li>
           </ul>
         </div>
 

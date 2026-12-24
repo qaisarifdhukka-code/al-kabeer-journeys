@@ -19,13 +19,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/umrah/")({
   head: () => ({
     meta: [
-      { title: "Umrah Packages 2026-27 from India | ₹98,000+ | AL-KABEER" },
+      { title: "Umrah Packages 2026-27 from India | ₹98,000+ | AL KABEER" },
       {
         name: "description",
         content:
           "Affordable 15-day Budget, Deluxe & Super Deluxe Umrah packages from India starting at ₹98,000. Visa, flights, Makkah & Madinah hotels & Ziyarat since 1994.",
       },
-      { property: "og:title", content: "Umrah Packages 2026-27 from India | ₹98,000+ | AL-KABEER" },
+      { property: "og:title", content: "Umrah Packages 2026-27 from India | ₹98,000+ | AL KABEER" },
       {
         property: "og:description",
         content:

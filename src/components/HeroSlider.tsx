@@ -12,6 +12,7 @@ type HeroSlide = {
   subtitle: string;
   primaryCta: { label: string; to: string };
   secondaryCta?: { label: string; to: string };
+  tertiaryCta?: { label: string; to: string };
   image: string;
   imageAlt: string;
 };
@@ -26,6 +27,7 @@ const SLIDES: HeroSlide[] = [
       "Dedicated departures from Mumbai / Gujarat and Kolkata with hotels near the Haram and end-to-end pilgrim support.",
     primaryCta: { label: "Hajj Packages", to: "/hajj" },
     secondaryCta: { label: "Umrah Packages", to: "/umrah" },
+    tertiaryCta: { label: "Ziyarat Packages", to: "/ziyarat" },
     image: IMG.hajj2,
     imageAlt: "Pilgrims performing Tawaf around the Kaaba in Makkah",
   },
@@ -143,6 +145,15 @@ export function HeroSlider() {
                         className="rounded-full border-2 border-primary-foreground/60 bg-white/5 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/15 hover:-translate-y-0.5"
                       >
                         {s.secondaryCta.label}
+                      </Link>
+                    )}
+                    {s.tertiaryCta && (
+                      <Link
+                        to={s.tertiaryCta.to}
+                        tabIndex={isActive ? 0 : -1}
+                        className="rounded-full border-2 border-primary-foreground/60 bg-white/5 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/15 hover:-translate-y-0.5"
+                      >
+                        {s.tertiaryCta.label}
                       </Link>
                     )}
                   </div>

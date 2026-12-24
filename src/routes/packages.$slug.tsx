@@ -22,12 +22,12 @@ export const Route = createFileRoute("/packages/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Package not found | AL-KABEER" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Package not found | AL KABEER" }, { name: "robots", content: "noindex" }] };
     }
     const pkg = loaderData.pkg as TourPackage;
     const label = CITY_LABELS[pkg.city];
     const price = formatINR(pkg.priceFrom);
-    const title = `${pkg.title} from ${label} (${pkg.days} Days, ${price}) | AL-KABEER`;
+    const title = `${pkg.title} from ${label} (${pkg.days} Days, ${price}) | AL KABEER`;
     const description = `Book ${pkg.title} from ${label} for ${pkg.days} days at ${price}. Stay at ${pkg.hotelMakkah.name} (Makkah) and ${pkg.hotelMadinah.name} (Madinah) with flights, visa & Ziyarat.`;
     const url = canonicalUrl(`/packages/${pkg.slug}`);
     return {

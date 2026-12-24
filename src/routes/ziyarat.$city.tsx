@@ -23,13 +23,13 @@ export const Route = createFileRoute("/ziyarat/$city")({
     const url = canonicalUrl(`/ziyarat/${city}`);
     return {
       meta: [
-        { title: `Ziyarat Packages from ${label} | Guided Islamic Tours | AL-KABEER` },
+        { title: `Ziyarat Packages from ${label} | Guided Islamic Tours | AL KABEER` },
         {
           name: "description",
           content: `Guided Ziyarat tour packages from ${label} to Makkah, Madinah & sacred Islamic sites. Flights, hotels, AC coaches & scholar guides.`,
         },
         ...(hasPackages ? [] : [{ name: "robots", content: "noindex, follow" }]),
-        { property: "og:title", content: `Ziyarat Packages from ${label} | AL-KABEER` },
+        { property: "og:title", content: `Ziyarat Packages from ${label} | AL KABEER` },
         { property: "og:url", content: url },
         { property: "og:image", content: IMG.hero },
       ],

@@ -16,16 +16,16 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Hajj & Umrah Pilgrim Group Gallery | AL-KABEER Tours" },
+      { title: "Hajj & Umrah Pilgrim Group Gallery | AL KABEER Tours" },
       {
         name: "description",
         content:
-          "Photos from AL-KABEER Tours & Travels Hajj, Umrah & Ziyarat groups from Mumbai, Kolkata & Gujarat. 30+ years of memorable journeys since 1994.",
+          "Photos from AL KABEER Tours & Travels Hajj, Umrah & Ziyarat groups from Mumbai, Kolkata & Gujarat. 30+ years of memorable journeys since 1994.",
       },
-      { property: "og:title", content: "Hajj & Umrah Pilgrim Group Gallery | AL-KABEER Tours" },
+      { property: "og:title", content: "Hajj & Umrah Pilgrim Group Gallery | AL KABEER Tours" },
       {
         property: "og:description",
-        content: "Moments from AL-KABEER Hajj and Umrah journeys.",
+        content: "Moments from AL KABEER Hajj and Umrah journeys.",
       },
       { property: "og:url", content: canonicalUrl("/gallery") },
       { property: "og:image", content: IMG.umrah1 },

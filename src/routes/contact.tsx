@@ -9,13 +9,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact AL-KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
+      { title: "Contact AL KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
       {
         name: "description",
         content:
-          "Visit or call AL-KABEER Tours & Travels in Mumbai (Powai), Ankleshwar/Bharuch (Gujarat) or Kolkata (Park Circus). Call +91 97698 16712 for Hajj & Umrah.",
+          "Visit or call AL KABEER Tours & Travels in Mumbai (Powai), Ankleshwar/Bharuch (Gujarat) or Kolkata (Park Circus). Call +91 97698 16712 for Hajj & Umrah.",
       },
-      { property: "og:title", content: "Contact AL-KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
+      { property: "og:title", content: "Contact AL KABEER Tours | Mumbai, Kolkata & Bharuch Offices" },
       {
         property: "og:description",
         content: "Reach the branch nearest to you for Hajj and Umrah bookings.",
@@ -336,7 +336,7 @@ function ContactPage() {
                       <p className="text-[11px] text-muted-foreground">{m.role}</p>
                     </div>
                     <a
-                      href={whatsappLink(`Assalamu alaikum ${m.name}, I would like to enquire about AL-KABEER packages.`)}
+                      href={whatsappLink(`Assalamu alaikum ${m.name}, I would like to enquire about AL KABEER packages.`)}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`WhatsApp ${m.name}`}

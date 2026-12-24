@@ -19,7 +19,7 @@ export const Route = createFileRoute("/ziyarat/")({
         content:
           "Guided Ziyarat tour packages from Mumbai, Kolkata & Gujarat to historic Islamic sites in Makkah, Madinah & sacred destinations. Flights, hotels & scholar guides.",
       },
-      { property: "og:title", content: "Ziyarat Tour Packages from India | AL-KABEER" },
+      { property: "og:title", content: "Ziyarat Tour Packages from India | AL KABEER" },
       {
         property: "og:description",
         content:

@@ -7,16 +7,16 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Hajj, Umrah, Visa, Flight & Dubai Services | AL-KABEER" },
+      { title: "Hajj, Umrah, Visa, Flight & Dubai Services | AL KABEER" },
       {
         name: "description",
         content:
           "Complete pilgrimage & travel services: Hajj & Umrah packages, Saudi visa, air ticketing, Makkah-Madinah AC transport, Dubai & Baitul Muqaddas tours.",
       },
-      { property: "og:title", content: "Hajj, Umrah, Visa, Flight & Dubai Services | AL-KABEER" },
+      { property: "og:title", content: "Hajj, Umrah, Visa, Flight & Dubai Services | AL KABEER" },
       {
         property: "og:description",
-        content: "Everything AL-KABEER arranges for your Hajj, Umrah, Ziyarat and international travel.",
+        content: "Everything AL KABEER arranges for your Hajj, Umrah, Ziyarat and international travel.",
       },
       { property: "og:url", content: canonicalUrl("/services") },
       { property: "og:image", content: IMG.banner },

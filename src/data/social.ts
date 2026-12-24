@@ -52,13 +52,13 @@ export const SOCIAL_PROFILES = {
     items: [
       {
         id: "yt-1",
-        title: "AL-KABEER Hajj Journey",
+        title: "AL KABEER Hajj Journey",
         url: "https://www.youtube.com/@alkabeertoursandtravels",
         thumbnail: "/images/memories/memory-6.jpeg",
       },
       {
         id: "yt-2",
-        title: "AL-KABEER Umrah Group",
+        title: "AL KABEER Umrah Group",
         url: "https://www.youtube.com/@alkabeertoursandtravels",
         thumbnail: "/images/memories/memory-7.jpeg",
       },

@@ -8,13 +8,13 @@ import { canonicalUrl } from "@/lib/seo";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About AL-KABEER Tours & Travels | Govt-Approved Since 1994" },
+      { title: "About AL KABEER Tours & Travels | Govt-Approved Since 1994" },
       {
         name: "description",
         content:
           "Serving Guests of Allah since 1994. Licensed Hajj & Umrah tour operator with branches in Mumbai, Ankleshwar (Gujarat) & Kolkata. 30+ years of trust.",
       },
-      { property: "og:title", content: "About AL-KABEER Tours & Travels | Govt-Approved Since 1994" },
+      { property: "og:title", content: "About AL KABEER Tours & Travels | Govt-Approved Since 1994" },
       {
         property: "og:description",
         content: "Three decades of serving pilgrims across Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata.",
@@ -32,7 +32,7 @@ function AboutPage() {
   return (
     <>
       <PageBanner
-        title="About AL-KABEER"
+        title="About AL KABEER"
         subtitle="For quality touring since 1994 — serving pilgrims from Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata."
         image={IMG.madinah}
         crumb="About Us"
@@ -45,7 +45,7 @@ function AboutPage() {
               align="left"
               eyebrow="Our story"
               title="Three decades of accompanying pilgrims"
-              intro="AL-KABEER Tours & Travels began in 1994 with a single office in Mumbai and a simple promise: treat every pilgrim like family. Today our teams in Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata arrange Hajj and Umrah for hundreds of pilgrims each season."
+              intro="AL KABEER Tours & Travels began in 1994 with a single office in Mumbai and a simple promise: treat every pilgrim like family. Today our teams in Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata arrange Hajj and Umrah for hundreds of pilgrims each season."
             />
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               We handle visas, airfare, hotels, ground transport, Ziyarat and meals, and we send an

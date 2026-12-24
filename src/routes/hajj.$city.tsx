@@ -12,17 +12,17 @@ import { canonicalUrl } from "@/lib/seo";
 
 const HAJJ_CITY_SEO: Record<CityKey, { title: string; description: string }> = {
   mumbai: {
-    title: "Hajj Package 2027 from Mumbai | Prices & Dates | AL-KABEER",
+    title: "Hajj Package 2027 from Mumbai | Prices & Dates | AL KABEER",
     description:
       "Private Hajj 2027 packages from Mumbai starting at ₹6,70,000. 14, 17, 23, 30 & 37-day Golden, Silver & Budget tours. Visit our Powai, Mumbai head office.",
   },
   kolkata: {
-    title: "Hajj Package 2027 from Kolkata | Economy & Golden | AL-KABEER",
+    title: "Hajj Package 2027 from Kolkata | Economy & Golden | AL KABEER",
     description:
       "Book Hajj 2027 packages from Kolkata starting at ₹6,50,000 (37-day Economy) & ₹8,99,999 (30-day Golden). Park Circus, Kolkata branch with full guidance.",
   },
   gujarat: {
-    title: "Hajj Package 2027 from Gujarat, Bharuch & Surat | AL-KABEER",
+    title: "Hajj Package 2027 from Gujarat, Bharuch & Surat | AL KABEER",
     description:
       "Private Hajj 2027 packages from Gujarat (Ankleshwar, Bharuch, Surat & Ahmedabad) starting ₹6,70,000. Golden, Silver & Budget packages with Haram-side stay.",
   },

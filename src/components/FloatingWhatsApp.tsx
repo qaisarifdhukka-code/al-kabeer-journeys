@@ -22,7 +22,7 @@ const WHATSAPP_OPTIONS = [
     subtitle: "+91 97698 16712",
     number: getBranch("mumbai").whatsapp,
     message:
-      "Assalamu alaikum, I would like to know more about AL-KABEER Hajj and Umrah packages (Mumbai / Gujarat).",
+      "Assalamu alaikum, I would like to know more about AL KABEER Hajj and Umrah packages (Mumbai / Gujarat).",
   },
   {
     id: "kolkata",
@@ -30,7 +30,7 @@ const WHATSAPP_OPTIONS = [
     subtitle: "+91 95943 05786",
     number: getBranch("kolkata").whatsapp,
     message:
-      "Assalamu alaikum, I would like to know more about AL-KABEER Hajj and Umrah packages (Kolkata).",
+      "Assalamu alaikum, I would like to know more about AL KABEER Hajj and Umrah packages (Kolkata).",
   },
 ];
 
