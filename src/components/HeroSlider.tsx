@@ -28,7 +28,7 @@ const SLIDES: HeroSlide[] = [
     primaryCta: { label: "Hajj Packages", to: "/hajj" },
     secondaryCta: { label: "Umrah Packages", to: "/umrah" },
     tertiaryCta: { label: "Ziyarat Packages", to: "/ziyarat" },
-    image: IMG.hajj2,
+    image: "/images/Hero/hero-bus.jpg",
     imageAlt: "Pilgrims performing Tawaf around the Kaaba in Makkah",
   },
   {

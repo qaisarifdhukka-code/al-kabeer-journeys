@@ -170,15 +170,6 @@ function HomePage() {
               image: "/images/categories/umrah.jpg",
             },
             {
-              arabic: "رمضان عمرة",
-              title: "Ramadan Umrah",
-              description:
-                "Ramadan Umrah land packages with 10-day, two-week, three-week and full-month itineraries.",
-              cta: "Explore Ramadan Umrah",
-              to: "/umrah" as const,
-              image: IMG.hero,
-            },
-            {
               arabic: "زيارة",
               title: "Ziyarat",
               description:
@@ -187,17 +178,26 @@ function HomePage() {
               to: "/ziyarat" as const,
               image: "/images/categories/ziyarat.jpg",
             },
+            {
+              arabic: "دبي",
+              title: "Dubai Package",
+              description:
+                "Explore Dubai with curated hotel stays, city tours, desert safari, and seamless travel arrangements.",
+              cta: "Explore Dubai Package",
+              to: "/dubai-package" as const,
+              image: "/images/categories/dubai.jpg",
+            },
           ].map((item) => (
             <article
               key={item.title}
               className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-transform duration-300 hover:-translate-y-1"
             >
-              <div className="h-44 w-full overflow-hidden">
+              <div className="h-64 w-full overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">

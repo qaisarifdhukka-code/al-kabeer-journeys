@@ -1,4 +1,4 @@
-﻿{
+{
     "itineraries":  {
                         "hajj-golden-30":  [
                                                {
@@ -574,7 +574,7 @@
                          "type":  "hajj",
                          "category":  "VVIP",
                          "city":  "kolkata",
-                         "title":  "14 Days Non-Shifting VVIP Package (4 Bed Sharing)",
+                         "title":  "14 Days Non-Shifting VVIP Package",
                          "days":  14,
                          "departure":  "Kolkata (CCU) to Jeddah - Return Madinah to CCU",
                          "season":  "Hajj 2027",
@@ -1472,102 +1472,6 @@
                                         ]
                      },
                      {
-                         "id":  "hajj-vvip-14-ccu-3bed",
-                         "slug":  "vvip-14-days-ccu-3-bed",
-                         "type":  "hajj",
-                         "category":  "VVIP",
-                         "city":  "kolkata",
-                         "title":  "14 Days Non-Shifting VVIP Package (3 Bed Sharing)",
-                         "days":  14,
-                         "departure":  "Kolkata (CCU) to Jeddah - Return Madinah to CCU",
-                         "season":  "Hajj 2027",
-                         "badge":  "VVIP Non-Shifting",
-                         "seatsLeft":  10,
-                         "image":  "hajj2",
-                         "itinerary":  "hajj-golden-14",
-                         "priceFrom":  1700000,
-                         "priceOld":  1750000,
-                         "meals":  "Daily 3 Time Buffet Meals",
-                         "hotelMakkah":  {
-                                             "name":  "Clock Tower Al Marwa Rayhaan by Rotana",
-                                             "stars":  5,
-                                             "distance":  "Clock Tower Complex (10 Days)"
-                                         },
-                         "hotelMadinah":  {
-                                              "name":  "Dallah Taiba Hotel",
-                                              "stars":  5,
-                                              "distance":  "Central Area, Near Masjid an-Nabawi (4 Days)"
-                                          },
-                         "sharing":  [
-                                         {
-                                             "type":  "4 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  1500000
-                                         },
-                                         {
-                                             "type":  "3 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  1700000
-                                         },
-                                         {
-                                             "type":  "2 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  2000000
-                                         }
-                                     ],
-                         "highlights":  [
-                                            "Non-Shifting Package",
-                                            "Makkah 10 Days (Al Marwa Rayhaan by Rotana)",
-                                            "Madinah 4 Days (Dallah Taiba Hotel)",
-                                            "5% GST \u0026 TCS Applicable"
-                                        ]
-                     },
-                     {
-                         "id":  "hajj-vvip-14-ccu-2bed",
-                         "slug":  "vvip-14-days-ccu-2-bed",
-                         "type":  "hajj",
-                         "category":  "VVIP",
-                         "city":  "kolkata",
-                         "title":  "14 Days Non-Shifting VVIP Package (2 Bed Sharing)",
-                         "days":  14,
-                         "departure":  "Kolkata (CCU) to Jeddah - Return Madinah to CCU",
-                         "season":  "Hajj 2027",
-                         "badge":  "VVIP Non-Shifting",
-                         "seatsLeft":  10,
-                         "image":  "hajj2",
-                         "itinerary":  "hajj-golden-14",
-                         "priceFrom":  2000000,
-                         "priceOld":  2050000,
-                         "meals":  "Daily 3 Time Buffet Meals",
-                         "hotelMakkah":  {
-                                             "name":  "Clock Tower Al Marwa Rayhaan by Rotana",
-                                             "stars":  5,
-                                             "distance":  "Clock Tower Complex (10 Days)"
-                                         },
-                         "hotelMadinah":  {
-                                              "name":  "Dallah Taiba Hotel",
-                                              "stars":  5,
-                                              "distance":  "Central Area, Near Masjid an-Nabawi (4 Days)"
-                                          },
-                         "sharing":  [
-                                         {
-                                             "type":  "4 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  1500000
-                                         },
-                                         {
-                                             "type":  "3 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  1700000
-                                         },
-                                         {
-                                             "type":  "2 Bed Sharing (+ 5% GST \u0026 TCS)",
-                                             "price":  2000000
-                                         }
-                                     ],
-                         "highlights":  [
-                                            "Non-Shifting Package",
-                                            "Makkah 10 Days (Al Marwa Rayhaan by Rotana)",
-                                            "Madinah 4 Days (Dallah Taiba Hotel)",
-                                            "5% GST \u0026 TCS Applicable"
-                                        ]
-                     },
-                     {
                          "id":  "hajj-sb14-ccu",
                          "slug":  "short-budget-14-days-ccu",
                          "type":  "hajj",
@@ -1577,7 +1481,7 @@
                          "days":  14,
                          "departure":  "Kolkata (CCU) to Jeddah - Return Jeddah to CCU",
                          "season":  "Hajj 2027",
-                         "badge":  "C Category Muallim",
+                         "badge":  "D Category Muallim",
                          "seatsLeft":  20,
                          "image":  "hajj3",
                          "itinerary":  "hajj-budget-37",
@@ -1613,7 +1517,7 @@
                                             "Azizia 10 Days",
                                             "Madinah 4 Days",
                                             "Any Indian Airlines",
-                                            "C Category Muallim"
+                                            "D Category Muallim"
                                         ]
                      }
                  ],

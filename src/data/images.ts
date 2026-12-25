@@ -6,7 +6,7 @@ const CDN = "https://lh3.googleusercontent.com/aida-public/";
 export const IMG = {
   hero: "/images/Hero/1.png",
   hajj1: "/images/Hajj/1.png",
-  hajj2: "/images/Hajj/2.png",
+  hajj2: "/images/Hero/hero-bus.jpg",
   hajj3: "/images/Hajj/3.png",
   umrah1: "/images/Umrah/1.png",
   umrah2: "/images/Umrah/2.png",
@@ -18,6 +18,8 @@ export const IMG = {
 export const PACKAGE_IMAGES = [IMG.hajj1, IMG.hajj2, IMG.hajj3, IMG.umrah1, IMG.umrah2, IMG.umrah3];
 
 export const GALLERY_IMAGES = [
+  { src: "/images/memories/bus-1.jpg", alt: "AL KABEER Tours and Travels luxury coach outside hotel" },
+  { src: "/images/memories/bus-2.jpg", alt: "AL KABEER Tours and Travels luxury coach" },
   { src: "/images/memories/memory-1.jpeg", alt: "AL KABEER pilgrims journey memory 1" },
   { src: "/images/memories/memory-3.jpeg", alt: "AL KABEER pilgrims journey memory 3" },
   { src: "/images/memories/memory-4.jpeg", alt: "AL KABEER pilgrims journey memory 4" },
@@ -37,7 +39,6 @@ export const GALLERY_IMAGES = [
   { src: "/images/ai-images/ai-7.jpeg", alt: "AL KABEER pilgrims journey photo 7" },
   { src: "/images/ai-images/ai-8.jpeg", alt: "AL KABEER pilgrims journey photo 8" },
   { src: "/images/ai-images/ai-9.jpeg", alt: "AL KABEER pilgrims journey photo 9" },
-  { src: "/images/ai-images/ai-10.jpeg", alt: "AL KABEER pilgrims journey photo 10" },
 ];
 
 export const GALLERY_VIDEOS = [
