@@ -121,6 +121,7 @@ function Hajj2027HotelsPage() {
     { key: "all", label: "All Hotels" },
     { key: "makkah", label: "Makkah Hotels" },
     { key: "madinah", label: "Madinah Hotels" },
+    { key: "aziziya", label: "Aziziya Hotels" },
   ];
 
   return (

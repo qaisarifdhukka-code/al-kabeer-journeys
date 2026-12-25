@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <BrandLogo variant="footer" />
-          <p className="mt-4 text-sm leading-relaxed opacity-85">{SITE.description}</p>
+          <p className="mt-4 text-sm font-bold leading-relaxed opacity-90">{SITE.description}</p>
           {/* Rounded-full social icon buttons */}
           <div className="mt-5 flex gap-3">
             <a

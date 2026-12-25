@@ -1,4 +1,4 @@
-export type HotelCity = "makkah" | "madinah";
+export type HotelCity = "makkah" | "madinah" | "aziziya";
 
 export interface Hotel {
   id: string;
@@ -47,8 +47,8 @@ export const HAJJ_2027_HOTELS: Hotel[] = [
   {
     id: "aziziya-nice-furnished-building",
     name: "Aziziya Nice Furnished Building",
-    city: "makkah",
-    cityLabel: "Makkah",
+    city: "aziziya",
+    cityLabel: "Aziziya, Makkah",
     distance: "Aziziya, Makkah",
     description:
       "Clean, spacious furnished accommodation in Aziziya with a welcoming lobby, dining hall, and convenient transport access during Hajj.",

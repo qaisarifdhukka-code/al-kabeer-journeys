@@ -18,7 +18,7 @@ export const SITE = {
   url: "https://alkabeertours.com",
   tagline: "For Quality Touring Since 1994",
   description:
-    "Government-approved Hajj and Umrah tour operator serving pilgrims from Mumbai, Kolkata and Gujarat since 1994.",
+    "Authorized by the Ministry of Minority Affairs (Govt. of India) & Saudi Ministry of Hajj & Umrah — guiding sacred journeys from Mumbai, Kolkata & Gujarat since 1994.",
   email: "alkabeertours0786@gmail.com",
   whatsapp: "919769816712",
   primaryPhone: "+91 97698 16712",
