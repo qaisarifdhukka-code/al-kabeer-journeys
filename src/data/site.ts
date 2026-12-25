@@ -36,11 +36,11 @@ export const BRANCHES: Branch[] = [
     city: "Mumbai",
     label: "Mumbai (Head Office)",
     addressLines: [
-      "Chand Shah Wali Dargah Compound",
-      "Saki Vihar Road, Near Nitie Powai",
-      "Mumbai, Maharashtra 400087",
+      "Shop no.1, S.M. Paradise, Plot No. 46",
+      "Sector-11, Taloja Phase 1, Navi Mumbai",
+      "Maharashtra 410208, India",
     ],
-    phones: ["+91 97698 16712", "+91 95943 05786"],
+    phones: ["+91 97698 16712", "+91 95943 05786", "+91 95943 51786"],
     whatsapp: "919769816712",
     email: "alkabeertours0786@gmail.com",
     hours: "Mon – Sat, 10:00 AM – 8:00 PM",
@@ -75,6 +75,21 @@ export const BRANCHES: Branch[] = [
     email: "alkabeertours0786@gmail.com",
     hours: "Mon – Sat, 10:00 AM – 7:30 PM",
     mapUrl: "https://maps.google.com/?q=Kharod+Ankleshwar+Bharuch+Gujarat+394115",
+  },
+  {
+    key: "kolkata",
+    city: "Kolkata (Matiabruz)",
+    label: "Kolkata Branch (Matiabruz)",
+    addressLines: [
+      "Z - 3/40/10, Dr. Abdul Khabir Road, Sofi Kath Gola",
+      "Near Jahangir Dress Masjid, 12 No. Bus Stand",
+      "Matiabruz, Kolkata, West Bengal 700044",
+    ],
+    phones: ["+91 95943 05786", "+91 95940 05786", "+91 95943 51786"],
+    whatsapp: "919594305786",
+    email: "alkabeertours0786@gmail.com",
+    hours: "Mon – Sat, 10:30 AM – 8:00 PM",
+    mapUrl: "https://maps.google.com/?q=Matiabruz+Kolkata+700044",
   },
 ];
 

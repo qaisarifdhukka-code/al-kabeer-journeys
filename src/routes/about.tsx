@@ -119,20 +119,19 @@ function AboutPage() {
       <Section>
         <SectionHeading
           eyebrow="Our offices"
-          title="Three branches, one standard of service"
-          intro="Serving pilgrims across Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata."
+          title="Four offices, one standard of service"
+          intro="Serving pilgrims across Maharashtra (Mumbai), Gujarat (Ankleshwar, Bharuch) and Kolkata (Park Circus & Matiabruz)."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {["mumbai", "gujarat", "kolkata"].map((key) => {
-            const b = BRANCHES.find((branch) => branch.key === key)!;
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {BRANCHES.map((b) => {
             const regionTitle =
               b.key === "mumbai"
                 ? "Maharashtra (Mumbai)"
                 : b.key === "gujarat"
                   ? "Gujarat (Ankleshwar, Bharuch)"
-                  : "Kolkata";
+                  : b.city;
             return (
-              <div key={b.key} className="rounded-2xl bg-card p-6 shadow-card card-lift">
+              <div key={b.label} className="rounded-2xl bg-card p-6 shadow-card card-lift">
                 <h3 className="font-heading text-base font-bold text-primary">{regionTitle}</h3>
                 <p className="mt-0.5 text-xs font-medium text-gold">{b.label}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

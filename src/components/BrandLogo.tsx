@@ -27,7 +27,7 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
       />
       <div className="flex flex-col items-start justify-center text-left text-primary">
         <span
-          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[22px] sm:text-[25px] xl:text-[28px]"
+          className={`font-brand font-extrabold uppercase tracking-[0.04em] leading-none ${isFooter ? "text-[18px]" : "text-[30px] sm:text-[36px] xl:text-[40px]"
             }`}
         >
           AL KABEER
@@ -35,13 +35,13 @@ export function BrandLogo({ variant = "header" }: BrandLogoProps) {
         <span
           className={`font-heading font-bold uppercase text-red-600 leading-tight mt-0.5 ${isFooter
             ? "text-[8.5px] tracking-[0.2em]"
-            : "text-[10px] sm:text-[11px] xl:text-[12px] tracking-[0.22em]"
+            : "text-[12px] sm:text-[14px] xl:text-[16px] tracking-[0.22em]"
             }`}
         >
           Tours &amp; Travels
         </span>
         <span
-          className={`font-display italic font-medium mt-0.5 text-primary/90 ${isFooter ? "text-[8.5px]" : "text-[10px] sm:text-[11px] xl:text-[12px]"
+          className={`font-display italic font-medium mt-0.5 text-primary/90 ${isFooter ? "text-[8.5px]" : "text-[12px] sm:text-[13px] xl:text-[14px]"
             }`}
         >
           For Quality Touring Since 1994

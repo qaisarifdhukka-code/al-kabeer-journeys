@@ -1,4 +1,4 @@
-{
+﻿{
     "itineraries":  {
                         "hajj-golden-30":  [
                                                {
@@ -161,12 +161,12 @@
                                                   "detail":  "Meet our team at the airport, assisted check-in and flight to Jeddah."
                                               },
                                               {
-                                                  "day":  "Day 2 Î“Ã‡Ã´ 5",
+                                                  "day":  "Day 2 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 5",
                                                   "title":  "Makkah",
                                                   "detail":  "Transfer to the hotel, Umrah with a guide and prayers at Masjid al-Haram."
                                               },
                                               {
-                                                  "day":  "Day 6 Î“Ã‡Ã´ 9",
+                                                  "day":  "Day 6 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 9",
                                                   "title":  "Madinah",
                                                   "detail":  "Road transfer to Madinah, Masjid an-Nabawi prayers and Ziyarat programme."
                                               },
@@ -183,7 +183,7 @@
                                                  "detail":  "Group assembly, assisted check-in and flight to Jeddah."
                                              },
                                              {
-                                                 "day":  "Day 2 Î“Ã‡Ã´ 7",
+                                                 "day":  "Day 2 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 7",
                                                  "title":  "Makkah",
                                                  "detail":  "Five-star hotel walking distance from the Haram, Umrah with a guide, daily prayers."
                                              },
@@ -193,7 +193,7 @@
                                                  "detail":  "Guided visit to Jabal al-Noor, Mina, Arafat and Muzdalifah."
                                              },
                                              {
-                                                 "day":  "Day 9 Î“Ã‡Ã´ 14",
+                                                 "day":  "Day 9 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 14",
                                                  "title":  "Madinah",
                                                  "detail":  "Hotel facing the Haram, Riyadh-ul-Jannah visits and full Ziyarat programme."
                                              },
@@ -210,17 +210,17 @@
                                                    "detail":  "Assisted departure and flight to Jeddah with our escort."
                                                },
                                                {
-                                                   "day":  "Day 2 Î“Ã‡Ã´ 9",
+                                                   "day":  "Day 2 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 9",
                                                    "title":  "Makkah",
                                                    "detail":  "Umrah on arrival, eight nights close to the Haram with daily Ibadah support."
                                                },
                                                {
-                                                   "day":  "Day 10 Î“Ã‡Ã´ 11",
+                                                   "day":  "Day 10 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 11",
                                                    "title":  "Ziyarat \u0026 second Umrah",
                                                    "detail":  "Ziyarat of Makkah and an optional second Umrah from Masjid Ayesha."
                                                },
                                                {
-                                                   "day":  "Day 12 Î“Ã‡Ã´ 19",
+                                                   "day":  "Day 12 ÃŽâ€œÃƒâ€¡ÃƒÂ´ 19",
                                                    "title":  "Madinah",
                                                    "detail":  "Eight nights in Madinah with Ziyarat of Uhud, Quba, Qiblatain and the date farms."
                                                },
@@ -1202,9 +1202,9 @@
                          "seatsLeft":  20,
                          "image":  "umrah3",
                          "itinerary":  "umrah-deluxe",
-                         "priceFrom":  110000,
-                         "priceOld":  120000,
-                         "meals":  "Breakfast \u0026 dinner",
+                         "priceFrom":  115000,
+                         "priceOld":  125000,
+                         "meals":  "Breakfast, Lunch \u0026 Dinner",
                          "hotelMakkah":  {
                                              "name":  "Tara Ajyad",
                                              "stars":  3,
@@ -1218,15 +1218,15 @@
                          "sharing":  [
                                          {
                                              "type":  "Quad sharing",
-                                             "price":  110000
+                                             "price":  115000
                                          },
                                          {
                                              "type":  "Triple sharing",
-                                             "price":  119000
+                                             "price":  135000
                                          },
                                          {
                                              "type":  "Double sharing",
-                                             "price":  135000
+                                             "price":  155000
                                          }
                                      ],
                          "highlights":  [
@@ -1249,9 +1249,9 @@
                          "seatsLeft":  14,
                          "image":  "umrah1",
                          "itinerary":  "umrah-deluxe",
-                         "priceFrom":  135000,
-                         "priceOld":  148000,
-                         "meals":  "Breakfast \u0026 dinner",
+                         "priceFrom":  151000,
+                         "priceOld":  161000,
+                         "meals":  "Breakfast, Lunch \u0026 Dinner",
                          "hotelMakkah":  {
                                              "name":  "Azka Al Safa",
                                              "stars":  4,
@@ -1265,15 +1265,15 @@
                          "sharing":  [
                                          {
                                              "type":  "Quad sharing",
-                                             "price":  135000
+                                             "price":  151000
                                          },
                                          {
                                              "type":  "Triple sharing",
-                                             "price":  148000
+                                             "price":  173000
                                          },
                                          {
                                              "type":  "Double sharing",
-                                             "price":  170000
+                                             "price":  191000
                                          }
                                      ],
                          "highlights":  [
@@ -1298,7 +1298,7 @@
                          "itinerary":  "umrah-deluxe",
                          "priceFrom":  190000,
                          "priceOld":  205000,
-                         "meals":  "Breakfast \u0026 dinner",
+                         "meals":  "Breakfast \u0026 Dinner",
                          "hotelMakkah":  {
                                              "name":  "Clock Tower",
                                              "stars":  5,
@@ -1316,11 +1316,11 @@
                                          },
                                          {
                                              "type":  "Triple sharing",
-                                             "price":  206000
+                                             "price":  211000
                                          },
                                          {
                                              "type":  "Double sharing",
-                                             "price":  235000
+                                             "price":  231000
                                          }
                                      ],
                          "highlights":  [
