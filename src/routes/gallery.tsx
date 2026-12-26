@@ -120,12 +120,12 @@ function GalleryPage() {
                 <CarouselContent>
                   {GALLERY_VIDEOS.map((vid) => (
                     <CarouselItem key={`mobile-${vid.src}`} className="basis-full">
-                      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+                      <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-card">
                         <video
                           src={vid.src}
                           controls
                           preload="metadata"
-                          className="aspect-video w-full bg-black object-cover"
+                          className="w-full h-auto block"
                         />
                       </div>
                     </CarouselItem>
@@ -136,18 +136,18 @@ function GalleryPage() {
               </Carousel>
             </div>
 
-            {/* Desktop grid */}
-            <div className="mt-10 hidden sm:grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Desktop masonry grid (natural aspect ratio, no black bars) */}
+            <div className="mt-10 hidden sm:block columns-2 lg:columns-3 gap-6 space-y-6">
               {GALLERY_VIDEOS.map((vid) => (
                 <div
                   key={vid.src}
-                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-card"
+                  className="break-inside-avoid overflow-hidden rounded-2xl border border-border bg-black shadow-card"
                 >
                   <video
                     src={vid.src}
                     controls
                     preload="metadata"
-                    className="aspect-video w-full bg-black object-cover"
+                    className="w-full h-auto block"
                   />
                 </div>
               ))}
