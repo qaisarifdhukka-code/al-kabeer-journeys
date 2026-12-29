@@ -6,7 +6,7 @@ import { getPackages } from "@/data/packages";
 import { getPackageBranchLabel, getPackageCityLabel, type CityKey, isCityKey } from "@/data/site";
 import { IMG } from "@/data/images";
 import { FadeIn } from "@/components/FadeIn";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { canonicalUrl } from "@/lib/seo";
 
 const UMRAH_CITY_SEO: Record<CityKey, { title: string; description: string }> = {
@@ -77,6 +77,19 @@ function UmrahCityPage() {
             <ArrowLeft className="size-4" aria-hidden="true" /> View all cities
           </Link>
         </div>
+
+        {city === "kolkata" && (
+          <div className="mb-8 flex justify-center">
+            <a
+              href="/kolkata-umrah-package-2027.pdf"
+              download="KOLKATA UMRAH PACKAGE 2027.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-primary bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary shadow-sm transition-all hover:bg-primary hover:text-primary-foreground"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              Download Kolkata Umrah Package 2027 (PDF)
+            </a>
+          </div>
+        )}
 
         <SectionHeading
           eyebrow={`${label} departures`}

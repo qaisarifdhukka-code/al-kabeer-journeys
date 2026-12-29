@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Download } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { PackageCard } from "@/components/PackageCard";
 import { CityTabs } from "@/components/CityTabs";
@@ -86,6 +87,19 @@ function UmrahIndex() {
             </button>
           ))}
         </div>
+
+        {city === "kolkata" && (
+          <div className="mt-5 flex justify-center">
+            <a
+              href="/kolkata-umrah-package-2027.pdf"
+              download="KOLKATA UMRAH PACKAGE 2027.pdf"
+              className="inline-flex items-center gap-2 rounded-full border border-primary bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary shadow-sm transition-all hover:bg-primary hover:text-primary-foreground"
+            >
+              <Download className="size-3.5" aria-hidden="true" />
+              Download Kolkata Umrah Package 2027 (PDF)
+            </a>
+          </div>
+        )}
 
         <FadeIn key={city}>
           <div className="mt-10 px-4 sm:px-10 relative">
