@@ -89,7 +89,7 @@ const ZIYARAT_DATA: Record<
     title: "Jordan Ziyarat",
     subtitle: "Sacred Mazaars, Sahaba shrines, and historic Islamic sites across Jordan.",
     stay: "3 Nights Stay",
-    image: IMG.umrah3,
+    image: "/images/categories/jordan-ziyarat.jpg",
     sections: [
       {
         heading: "Mazaar Sharif",
@@ -126,7 +126,7 @@ const ZIYARAT_DATA: Record<
     title: "Iraq Ziyarat",
     subtitle: "Baghdad Sharif, Kazmain, Samarra, Karbala Sharif, Kufa, Najaf & Hilla.",
     stay: "Full Guided Tour",
-    image: IMG.madinah,
+    image: "/images/categories/iraq-ziyarat.jpg",
     sections: [
       {
         heading: "Baghdad Sharif",
