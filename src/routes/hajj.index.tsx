@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Download } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { PackageCard } from "@/components/PackageCard";
 import { CityTabs } from "@/components/CityTabs";
@@ -106,6 +107,18 @@ function HajjIndex() {
               {tab.label}
             </button>
           ))}
+        </div>
+
+        {/* Download All 4 Hajj Packages PDF */}
+        <div className="mt-5 flex justify-center">
+          <a
+            href="/all-4-hajj-packages-2027.pdf"
+            download="ALL 4 HAJJ PACKAGES 2027.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-primary bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary shadow-sm transition-all hover:bg-primary hover:text-primary-foreground"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Download Hajj 2027 Packages (PDF)
+          </a>
         </div>
 
         {/* Category Tabs */}
