@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, MapPin, MessageCircle } from "lucide-react";
+import { CheckCircle2, Download, MapPin, MessageCircle } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
 import { IMG } from "@/data/images";
 import { whatsappLink } from "@/data/site";
@@ -212,6 +212,18 @@ function ZiyaratIndex() {
           ))}
         </div>
 
+        {/* Download Ziyarat Packages PDF */}
+        <div className="mt-5 flex justify-center">
+          <a
+            href="/all-ziyarat-packages-2027.pdf"
+            download="ALL ZIYARAT PACKAGES 2027.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-primary bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary shadow-sm transition-all hover:bg-primary hover:text-primary-foreground"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Download Ziyarat Packages 2027 (PDF)
+          </a>
+        </div>
+
         {/* Active Region Banner */}
         <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
           <div className="grid md:grid-cols-3">
@@ -271,6 +283,18 @@ function ZiyaratIndex() {
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* Download Ziyarat Packages PDF */}
+        <div className="mt-5 flex justify-center">
+          <a
+            href="/all-ziyarat-packages-2027.pdf"
+            download="ALL ZIYARAT PACKAGES 2027.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-primary bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary shadow-sm transition-all hover:bg-primary hover:text-primary-foreground"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            Download Ziyarat Packages 2027 (PDF)
+          </a>
         </div>
 
         {/* Package Includes */}
