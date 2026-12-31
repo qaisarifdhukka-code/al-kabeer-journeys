@@ -100,10 +100,10 @@ function HomePage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative">
             <img
-              src={IMG.madinah}
-              alt="Masjid an-Nabawi in Madinah illuminated in the evening"
+              src="/images/Hajj/hajj-custom-1.jpg"
+              alt="Pilgrims in prayer around the Holy Kaaba and Clock Tower in Makkah"
               loading="lazy"
-              className="h-80 w-full rounded-2xl object-cover shadow-card sm:h-[420px]"
+              className="h-80 w-full rounded-2xl object-cover object-center shadow-card sm:h-[420px]"
             />
             <div className="absolute -bottom-6 -right-2 hidden rounded-xl bg-primary px-6 py-5 text-primary-foreground shadow-lg sm:block">
               <p className="font-heading text-3xl font-extrabold">30+</p>

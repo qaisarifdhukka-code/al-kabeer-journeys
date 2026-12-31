@@ -37,6 +37,7 @@ const ZIYARAT_DATA: Record<
     title: string;
     subtitle: string;
     stay: string;
+    price: string;
     image: string;
     sections: { heading: string; items: string[] }[];
   }
@@ -45,6 +46,7 @@ const ZIYARAT_DATA: Record<
     title: "Ziyarat in Al-Quds (Jerusalem)",
     subtitle: "Masjid Al-Aqsa Complex, Hebron (Al-Khalil), and Jericho Old City.",
     stay: "3 Nights Stay",
+    price: "₹80,000",
     image: "/images/categories/ziyarat.jpg",
     sections: [
       {
@@ -89,6 +91,7 @@ const ZIYARAT_DATA: Record<
     title: "Jordan Ziyarat",
     subtitle: "Sacred Mazaars, Sahaba shrines, and historic Islamic sites across Jordan.",
     stay: "3 Nights Stay",
+    price: "₹80,000",
     image: "/images/categories/jordan-ziyarat.jpg",
     sections: [
       {
@@ -126,6 +129,7 @@ const ZIYARAT_DATA: Record<
     title: "Iraq Ziyarat",
     subtitle: "Baghdad Sharif, Kazmain, Samarra, Karbala Sharif, Kufa, Najaf & Hilla.",
     stay: "Full Guided Tour",
+    price: "₹1,25,000",
     image: "/images/categories/iraq-ziyarat.jpg",
     sections: [
       {
@@ -263,14 +267,22 @@ function ZiyaratIndex() {
                         {active.title}
                       </h2>
                       <p className="mt-2 text-sm text-muted-foreground">{active.subtitle}</p>
-                      <div className="mt-5">
+                      <div className="mt-5 flex flex-wrap items-center gap-4">
+                        <div className="rounded-xl border border-gold/40 bg-gold/15 px-4 py-2">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                            Package Price
+                          </p>
+                          <p className="font-heading text-xl font-extrabold text-primary">
+                            {active.price}
+                          </p>
+                        </div>
                         <a
                           href={whatsappLink(
-                            `Assalamu alaikum, I would like to enquire about ${active.title} packages.`
+                            `Assalamu alaikum, I would like to enquire about ${active.title} (${active.price}) packages.`
                           )}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
+                          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
                         >
                           <MessageCircle className="size-4 text-gold" aria-hidden="true" />
                           Enquire on WhatsApp

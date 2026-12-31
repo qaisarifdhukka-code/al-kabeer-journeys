@@ -97,25 +97,39 @@ function PackageDetail() {
 
             <FadeIn>
             <h2 className="mt-10 font-heading text-xl font-extrabold text-foreground">Hotels</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {[
+            {(() => {
+              const hasAzizia = pkg.highlights.some((h) => h.toLowerCase().includes("aziziya"));
+              const hotels = [
                 { city: "Makkah", hotel: pkg.hotelMakkah },
                 { city: "Madinah", hotel: pkg.hotelMadinah },
-              ].map(({ city, hotel }) => (
-                <div key={city} className="rounded-xl bg-card p-5 shadow-card">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gold">{city}</p>
-                  <p className="mt-1.5 font-heading text-base font-bold text-foreground">
-                    {hotel.name}
-                  </p>
-                  <div className="mt-2 flex gap-0.5">
-                    {Array.from({ length: hotel.stars }).map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-gold text-gold" aria-hidden="true" />
-                    ))}
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{hotel.distance}</p>
+                ...(hasAzizia
+                  ? [
+                      {
+                        city: "Azizia",
+                        hotel: { name: "Emara Moosa Doum", stars: 4, distance: "Azizia" },
+                      },
+                    ]
+                  : []),
+              ];
+              return (
+                <div className={`mt-4 grid gap-4 ${hotels.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                  {hotels.map(({ city, hotel }) => (
+                    <div key={city} className="rounded-xl bg-card p-5 shadow-card">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-gold">{city}</p>
+                      <p className="mt-1.5 font-heading text-base font-bold text-foreground">
+                        {hotel.name}
+                      </p>
+                      <div className="mt-2 flex gap-0.5">
+                        {Array.from({ length: hotel.stars }).map((_, i) => (
+                          <Star key={i} className="size-3.5 fill-gold text-gold" aria-hidden="true" />
+                        ))}
+                      </div>
+                      <p className="mt-2 text-sm text-muted-foreground">{hotel.distance}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              );
+            })()}
             </FadeIn>
 
             <FadeIn>
