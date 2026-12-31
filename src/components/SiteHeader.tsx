@@ -25,15 +25,7 @@ const NAV = [
       { to: "/umrah/kolkata", label: "Kolkata Departures" },
     ]
   },
-  {
-    to: "/ziyarat",
-    label: "Ziyarat Packages",
-    submenu: [
-      { to: "/ziyarat", label: "All Cities" },
-      { to: "/ziyarat/mumbai", label: "Mumbai / Gujarat Departures" },
-      { to: "/ziyarat/kolkata", label: "Kolkata Departures" },
-    ]
-  },
+  { to: "/ziyarat", label: "Ziyarat Packages" },
   { to: "/services", label: "Services" },
   { to: "/hajj-2027-hotels", label: "Hajj 2027 Hotels" },
   { to: "/gallery", label: "Gallery" },

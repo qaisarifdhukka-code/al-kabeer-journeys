@@ -107,7 +107,7 @@ export const PACKAGE_CITY_TABS: { key: CityKey; label: string }[] = [
 ];
 
 export function getPackageCityLabel(city: CityKey): string {
-  return city === "mumbai" || city === "gujarat" ? "Mumbai / Gujarat" : CITY_LABELS[city];
+  return CITY_LABELS[city];
 }
 
 export function getPackageBranchLabel(city: CityKey): string {

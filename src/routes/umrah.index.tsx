@@ -46,10 +46,20 @@ function UmrahIndex() {
 
   const branchLabel =
     city === "all" ? "Mumbai, Gujarat & Kolkata branches" : getPackageBranchLabel(city);
-  const packages =
-    city === "all"
-      ? [...getPackages("umrah", "mumbai"), ...getPackages("umrah", "kolkata")]
-      : getPackages("umrah", city);
+  const packages = React.useMemo(() => {
+    if (city !== "all") return getPackages("umrah", city);
+    const m = getPackages("umrah", "mumbai");
+    const g = getPackages("umrah", "gujarat");
+    const k = getPackages("umrah", "kolkata");
+    const maxLen = Math.max(m.length, g.length, k.length);
+    const mixed = [];
+    for (let i = 0; i < maxLen; i++) {
+      if (m[i]) mixed.push(m[i]!);
+      if (g[i]) mixed.push(g[i]!);
+      if (k[i]) mixed.push(k[i]!);
+    }
+    return mixed;
+  }, [city]);
   const label = city === "all" ? "All Cities" : getPackageCityLabel(city);
 
   return (
@@ -62,15 +72,23 @@ function UmrahIndex() {
       />
 
       <Section>
-        <SectionHeading
-          eyebrow={`${label} departures`}
-          title={`Umrah packages for ${label} pilgrims`}
-          intro={`Select your city below to view our packages. Rates are per person and include airfare, visa, hotels, transport and meals as specified.`}
-        />
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
+            {`Umrah packages for ${label} pilgrims`}
+          </h2>
+          <p className="mt-2 font-heading text-sm font-bold uppercase tracking-[0.22em] text-primary sm:text-base">
+            {`${label} departures`}
+          </p>
+          <div className="mx-auto mt-4 h-0.5 w-14 bg-gradient-to-r from-primary to-gold" />
+          <p className="mt-4 text-base font-bold leading-relaxed text-primary/90 sm:text-lg">
+            Select your city below to view our packages. Rates are per person and include airfare, visa, hotels, transport and meals as specified.
+          </p>
+        </div>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           {[
             { key: "all" as const, label: "All Cities" },
-            { key: "mumbai" as const, label: "Mumbai / Gujarat" },
+            { key: "mumbai" as const, label: "Mumbai" },
+            { key: "gujarat" as const, label: "Gujarat" },
             { key: "kolkata" as const, label: "Kolkata" },
           ].map((tab) => (
             <button

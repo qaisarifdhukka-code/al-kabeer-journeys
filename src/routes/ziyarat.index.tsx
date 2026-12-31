@@ -171,8 +171,9 @@ const PACKAGE_INCLUDES = [
 ];
 
 function ZiyaratIndex() {
-  const [region, setRegion] = useState<ZiyaratRegion>("al-quds");
-  const active = ZIYARAT_DATA[region];
+  const [region, setRegion] = useState<"all" | ZiyaratRegion>("all");
+  const visibleRegions: ZiyaratRegion[] =
+    region === "all" ? ["al-quds", "jordan", "iraq"] : [region];
 
   return (
     <>
@@ -193,6 +194,7 @@ function ZiyaratIndex() {
         {/* Region Tabs */}
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           {[
+            { key: "all" as const, label: "All Ziyarat Packages" },
             { key: "al-quds" as const, label: "Al-Quds (Jerusalem)" },
             { key: "jordan" as const, label: "Jordan Ziyarat" },
             { key: "iraq" as const, label: "Iraq Ziyarat" },
@@ -224,65 +226,73 @@ function ZiyaratIndex() {
           </a>
         </div>
 
-        {/* Active Region Banner */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-          <div className="grid md:grid-cols-3">
-            <div className="h-56 md:h-64 overflow-hidden">
-              <img
-                src={active.image}
-                alt={active.title}
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-            <div className="flex flex-col justify-center p-6 md:col-span-2 md:p-8">
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
-                <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-                {active.stay}
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl">
-                {active.title}
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">{active.subtitle}</p>
-              <div className="mt-5">
-                <a
-                  href={whatsappLink(
-                    `Assalamu alaikum, I would like to enquire about ${active.title} packages.`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
-                >
-                  <MessageCircle className="size-4 text-gold" aria-hidden="true" />
-                  Enquire on WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Active Region(s) */}
+        <div className="mt-10 space-y-12">
+          {visibleRegions.map((regKey) => {
+            const active = ZIYARAT_DATA[regKey];
+            return (
+              <div key={regKey}>
+                <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+                  <div className="grid md:grid-cols-3">
+                    <div className="h-56 md:h-64 overflow-hidden">
+                      <img
+                        src={active.image}
+                        alt={active.title}
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                    <div className="flex flex-col justify-center p-6 md:col-span-2 md:p-8">
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground">
+                        <MapPin className="size-3.5 text-primary" aria-hidden="true" />
+                        {active.stay}
+                      </span>
+                      <h2 className="mt-3 font-display text-2xl font-bold text-foreground sm:text-3xl">
+                        {active.title}
+                      </h2>
+                      <p className="mt-2 text-sm text-muted-foreground">{active.subtitle}</p>
+                      <div className="mt-5">
+                        <a
+                          href={whatsappLink(
+                            `Assalamu alaikum, I would like to enquire about ${active.title} packages.`
+                          )}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md"
+                        >
+                          <MessageCircle className="size-4 text-gold" aria-hidden="true" />
+                          Enquire on WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-        {/* Categorized Ziyarat Lists */}
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {active.sections.map((sec) => (
-            <div
-              key={sec.heading}
-              className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-            >
-              <h3 className="font-heading text-base font-bold text-primary border-b border-border pb-3">
-                {sec.heading}
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {sec.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-                    <CheckCircle2
-                      className="mt-0.5 size-4 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                <div className="mt-8 grid gap-6 md:grid-cols-3">
+                  {active.sections.map((sec) => (
+                    <div
+                      key={sec.heading}
+                      className="rounded-2xl border border-border bg-card p-6 shadow-sm"
+                    >
+                      <h3 className="font-heading text-base font-bold text-primary border-b border-border pb-3">
+                        {sec.heading}
+                      </h3>
+                      <ul className="mt-4 space-y-2.5">
+                        {sec.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-sm text-foreground">
+                            <CheckCircle2
+                              className="mt-0.5 size-4 shrink-0 text-gold"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Download Ziyarat Packages PDF */}

@@ -28,7 +28,7 @@ const SLIDES: HeroSlide[] = [
     primaryCta: { label: "Hajj Packages", to: "/hajj" },
     secondaryCta: { label: "Umrah Packages", to: "/umrah" },
     tertiaryCta: { label: "Ziyarat Packages", to: "/ziyarat" },
-    image: "/images/Hero/hero-bus.jpg",
+    image: "/images/hero-images/hero-1.webp",
     imageAlt: "Pilgrims performing Tawaf around the Kaaba in Makkah",
   },
   {
@@ -40,7 +40,7 @@ const SLIDES: HeroSlide[] = [
       "Golden, Silver and Budget Hajj packages with shifting and non-shifting options, Mina tents, and group leaders.",
     primaryCta: { label: "Explore Hajj", to: "/hajj" },
     secondaryCta: { label: "Contact Us", to: "/contact" },
-    image: IMG.hajj1,
+    image: "/images/hero-images/hero-2.webp",
     imageAlt: "Pilgrims walking towards Masjid al-Haram in Ihram",
   },
   {
@@ -52,7 +52,7 @@ const SLIDES: HeroSlide[] = [
       "Guided Ziyarat tours in Makkah and Madinah with AC coaches, scholars, and round-the-year Umrah departures.",
     primaryCta: { label: "Explore Ziyarat", to: "/ziyarat" },
     secondaryCta: { label: "Umrah Packages", to: "/umrah" },
-    image: IMG.umrah3,
+    image: "/images/hero-images/hero-3.jpeg",
     imageAlt: "Ziyarat visit to a historic Islamic site in Madinah",
   },
 ];
