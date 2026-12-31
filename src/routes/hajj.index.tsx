@@ -43,7 +43,11 @@ export const Route = createFileRoute("/hajj/")({
 });
 
 function HajjIndex() {
-  const [city, setCity] = React.useState<"all" | CityKey>("all");
+  const [city, setCity] = React.useState<"all" | CityKey>(() => {
+    if (typeof window === "undefined") return "all";
+    const c = new URLSearchParams(window.location.search).get("city");
+    return c === "mumbai" || c === "gujarat" || c === "kolkata" ? c : "all";
+  });
 
   const branchLabel =
     city === "all" ? "Mumbai, Gujarat & Kolkata branches" : getPackageBranchLabel(city);
@@ -64,7 +68,24 @@ function HajjIndex() {
   const label = city === "all" ? "All Cities" : getPackageCityLabel(city);
 
   const categories = ["All", "VVIP", "Golden", "Silver", "Budget"] as const;
-  const [activeCategory, setActiveCategory] = React.useState<(typeof categories)[number]>("All");
+  const [activeCategory, setActiveCategory] = React.useState<(typeof categories)[number]>(() => {
+    if (typeof window === "undefined") return "All";
+    const cat = new URLSearchParams(window.location.search).get("category");
+    return categories.includes(cat as (typeof categories)[number])
+      ? (cat as (typeof categories)[number])
+      : "All";
+  });
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (city === "all") params.delete("city");
+    else params.set("city", city);
+    if (activeCategory === "All") params.delete("category");
+    else params.set("category", activeCategory);
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [city, activeCategory]);
 
   const availableCategories = categories.filter(
     (cat) => cat === "All" || packages.some((p) => p.category === cat)

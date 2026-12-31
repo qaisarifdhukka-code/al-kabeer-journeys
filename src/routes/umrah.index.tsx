@@ -42,7 +42,20 @@ export const Route = createFileRoute("/umrah/")({
 });
 
 function UmrahIndex() {
-  const [city, setCity] = React.useState<"all" | CityKey>("all");
+  const [city, setCity] = React.useState<"all" | CityKey>(() => {
+    if (typeof window === "undefined") return "all";
+    const c = new URLSearchParams(window.location.search).get("city");
+    return c === "mumbai" || c === "gujarat" || c === "kolkata" ? c : "all";
+  });
+
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (city === "all") params.delete("city");
+    else params.set("city", city);
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [city]);
 
   const branchLabel =
     city === "all" ? "Mumbai, Gujarat & Kolkata branches" : getPackageBranchLabel(city);

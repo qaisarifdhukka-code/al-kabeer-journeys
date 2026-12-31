@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Building2, Camera, MapPin } from "lucide-react";
 import { HAJJ_2027_HOTELS, type Hotel, type HotelCity } from "@/data/hotels";
@@ -110,7 +110,20 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
 }
 
 function Hajj2027HotelsPage() {
-  const [filter, setFilter] = useState<FilterTab>("all");
+  const [filter, setFilter] = useState<FilterTab>(() => {
+    if (typeof window === "undefined") return "all";
+    const f = new URLSearchParams(window.location.search).get("city");
+    return f === "makkah" || f === "madinah" || f === "aziziya" ? f : "all";
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (filter === "all") params.delete("city");
+    else params.set("city", filter);
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [filter]);
 
   const filteredHotels =
     filter === "all"

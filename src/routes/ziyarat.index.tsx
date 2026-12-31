@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Download, MapPin, MessageCircle } from "lucide-react";
 import { PageBanner, Section, SectionHeading } from "@/components/Section";
@@ -171,7 +171,20 @@ const PACKAGE_INCLUDES = [
 ];
 
 function ZiyaratIndex() {
-  const [region, setRegion] = useState<"all" | ZiyaratRegion>("all");
+  const [region, setRegion] = useState<"all" | ZiyaratRegion>(() => {
+    if (typeof window === "undefined") return "all";
+    const r = new URLSearchParams(window.location.search).get("region");
+    return r === "al-quds" || r === "jordan" || r === "iraq" ? r : "all";
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (region === "all") params.delete("region");
+    else params.set("region", region);
+    const qs = params.toString();
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }, [region]);
   const visibleRegions: ZiyaratRegion[] =
     region === "all" ? ["al-quds", "jordan", "iraq"] : [region];
 
